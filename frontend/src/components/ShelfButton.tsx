@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { useNavigate } from "react-router";
 import { apiPost, apiPatch, apiDelete } from "../lib/api";
+import { useClickOutside } from "../hooks/useClickOutside";
+import styles from "./ShelfButton.module.css";
 
 type Log = { id: number; status: "want_to_read" | "read" };
 
@@ -14,6 +16,7 @@ export function ShelfButton({ workId, log, onChanged }: Props) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
   const hasLog = log !== null;
@@ -73,25 +76,17 @@ export function ShelfButton({ workId, log, onChanged }: Props) {
     run(() => apiDelete(`/user-work-logs/${log.id}`));
   }
 
+  // Close suggestion box when clicking outside
+  const close = useCallback(() => setOpen(false), []);
+  useClickOutside(rootRef, close);
+
   return (
-    <div style={{ position: "relative", display: "inline-block" }}>
-      <div
-        style={{
-          display: "inline-flex",
-          border: "1px solid #888",
-          borderRadius: 4,
-          overflow: "hidden",
-        }}
-      >
+    <div className={styles.wrapper} ref={rootRef}>
+      <div className={styles.split}>
         <button
           onClick={handleMainClick}
           disabled={busy}
-          style={{
-            border: "none",
-            padding: "6px 12px",
-            background: "transparent",
-            cursor: "pointer",
-          }}
+          className={styles.mainButton}
         >
           {label}
           {suffix}
@@ -101,13 +96,7 @@ export function ShelfButton({ workId, log, onChanged }: Props) {
             onClick={handleCaretClick}
             disabled={busy}
             aria-label="More options"
-            style={{
-              border: "none",
-              borderLeft: "1px solid #888",
-              padding: "6px 8px",
-              background: "transparent",
-              cursor: "pointer",
-            }}
+            className={styles.caretButton}
           >
             ▼
           </button>
@@ -115,25 +104,12 @@ export function ShelfButton({ workId, log, onChanged }: Props) {
       </div>
 
       {open && (
-        <ul
-          style={{
-            position: "absolute",
-            top: "100%",
-            left: 0,
-            background: "white",
-            border: "1px solid #ccc",
-            listStyle: "none",
-            padding: 0,
-            margin: "4px 0 0",
-            minWidth: "180px",
-            zIndex: 10,
-          }}
-        >
+        <ul className={styles.menu}>
           <li>
             <button
               onClick={handleWantToRead}
               disabled={isWantToRead || busy}
-              style={{ width: "100%", textAlign: "left", padding: "6px 10px" }}
+              className={styles.menuItem}
             >
               Want to read {isWantToRead ? "✓" : ""}
             </button>
@@ -142,7 +118,7 @@ export function ShelfButton({ workId, log, onChanged }: Props) {
             <button
               onClick={handleRead}
               disabled={busy}
-              style={{ width: "100%", textAlign: "left", padding: "6px 10px" }}
+              className={styles.menuItem}
             >
               Read {isRead ? "✓" : ""}
             </button>
@@ -152,11 +128,7 @@ export function ShelfButton({ workId, log, onChanged }: Props) {
               <button
                 onClick={handleRemove}
                 disabled={busy}
-                style={{
-                  width: "100%",
-                  textAlign: "left",
-                  padding: "6px 10px",
-                }}
+                className={styles.menuItem}
               >
                 Remove from shelf
               </button>
@@ -165,7 +137,7 @@ export function ShelfButton({ workId, log, onChanged }: Props) {
         </ul>
       )}
 
-      {error && <p style={{ color: "red", margin: "4px 0" }}>{error}</p>}
+      {error && <p className={styles.error}>{error}</p>}
     </div>
   );
 }

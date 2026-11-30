@@ -108,6 +108,7 @@ model works {
   word_count           Int?
   created_by           Int?
   created_at           DateTime         @default(now()) @db.Timestamptz(6)
+  cover_url            String?
   user_work_logs       user_work_logs[]
   work_genres          work_genres[]
   work_sources         work_sources[]

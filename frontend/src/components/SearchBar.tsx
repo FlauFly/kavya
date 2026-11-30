@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { apiGet } from "../lib/api";
 import { useClickOutside } from "../hooks/useClickOutside";
+import styles from "./SearchBar.module.css";
 
 type SearchResult = {
   id: number;
@@ -51,36 +52,29 @@ export function SearchBar() {
   }
 
   return (
-    <div ref={rootRef} style={{ position: "relative" }}>
+    <div ref={rootRef} className={styles.wrapper}>
       <form onSubmit={handleSubmit}>
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search works, authors, sources..."
+          placeholder="Search for works..."
+          className={styles.input}
         />
       </form>
       {open && results.length > 0 && (
-        <ul
-          style={{
-            position: "absolute",
-            background: "white",
-            listStyle: "none",
-            padding: 0,
-            margin: 0,
-            border: "1px solid #ccc",
-            width: "100%",
-          }}
-        >
+        <ul className={styles.dropdown}>
           {results.map((result) => (
-            <li key={result.id} style={{ padding: "4px 8px" }}>
+            <li key={result.id} className={styles.resultItem}>
               <Link to={`/works/${result.id}`} onClick={() => setOpen(false)}>
                 {result.title} - {result.authors.name}{" "}
-                <em>({result.form === "poetry" ? "poetry" : "story"})</em>
+                <em className={styles.formEm}>
+                  ({result.form === "poetry" ? "poetry" : "story"})
+                </em>
               </Link>
             </li>
           ))}
-          <li style={{ padding: "4px 8px", borderTop: "1px solid #eee" }}>
+          <li className={styles.viewAll}>
             <Link
               to={`/search?q=${encodeURIComponent(query.trim())}`}
               onClick={() => setOpen(false)}

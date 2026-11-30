@@ -1,0 +1,82 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.split {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.mainButton {
+  border: none;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.caretButton {
+  border: none;
+  border-left: 1px solid var(--border);
+  padding: var(--space-sm) var(--space-sm);
+  background: transparent;
+  color: var(--accent);
+}
+
+.mainButton:hover,
+.caretButton:hover {
+  background: var(--accent-soft);
+}
+
+.mainButton:disabled,
+.caretButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: var(--space-xs);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  list-style: none;
+  padding: 0;
+  min-width: 180px;
+  z-index: 10;
+}
+
+.menuItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: none;
+  color: var(--text);
+}
+
+.menuItem:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.menuItem:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.menuItem + .menuItem {
+  border-top: 1px solid var(--border);
+}
+
+.error {
+  color: var(--error);
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+}

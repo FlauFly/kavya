@@ -183,7 +183,8 @@ export const WorksScalarFieldEnum = {
   synopsis: 'synopsis',
   word_count: 'word_count',
   created_by: 'created_by',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  cover_url: 'cover_url'
 } as const
 
 export type WorksScalarFieldEnum = (typeof WorksScalarFieldEnum)[keyof typeof WorksScalarFieldEnum]

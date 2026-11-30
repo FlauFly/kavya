@@ -1,0 +1,33 @@
+.cover,
+.placeholder {
+  border-radius: var(--radius);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.lg {
+  width: 200px;
+  height: 286px;
+}
+
+.sm {
+  width: 140px;
+  height: 200px;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.lg.placeholder {
+  font-size: var(--text-3xl);
+}
+
+.sm.placeholder {
+  font-size: var(--text-lg);
+}

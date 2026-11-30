@@ -1,0 +1,62 @@
+.form {
+  margin-top: var(--space-lg);
+}
+
+.field {
+  display: block;
+  margin-bottom: var(--space-md);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 4rem;
+  padding: var(--space-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font: inherit;
+  resize: vertical;
+}
+
+.select {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.legend {
+  font-weight: 600;
+  padding: 0 var(--space-xs);
+}
+
+.checkboxLabel {
+  display: inline-block;
+  margin-right: var(--space-sm);
+}
+
+.submit {
+  padding: var(--space-sm) var(--space-lg);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.message {
+  margin-top: var(--space-sm);
+  color: var(--error);
+}

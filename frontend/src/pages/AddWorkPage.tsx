@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { apiGet, apiPost } from "../lib/api";
 import { SearchOrCreate, type Selection } from "../components/SearchOrCreate";
+import styles from "./AddWorkPage.module.css";
 
 type Genre = { id: number; name: string };
 type Language = { id: number; code: string; name: string };
@@ -86,22 +87,23 @@ export function AddWorkPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Add a work</h1>
-      <label style={{ display: "block", marginBottom: 12 }}>
+    <form onSubmit={handleSubmit} className={styles.form}>
+      <h1>Add work</h1>
+      <label className={styles.field}>
         Title
         <input
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          style={{ width: "100%", padding: 6 }}
+          className={styles.input}
         />
       </label>
 
-      <label style={{ display: "block", marginBottom: 12 }}>
+      <label className={styles.field}>
         Form
         <select
           value={form}
           onChange={(e) => setForm(e.target.value as "short_story" | "poetry")}
+          className={styles.select}
         >
           <option value="short_story">Short story</option>
           <option value="poetry">Poetry</option>
@@ -122,20 +124,20 @@ export function AddWorkPage() {
         onChange={setSource}
       />
 
-      <label style={{ display: "block", marginBottom: 12 }}>
+      <label className={styles.field}>
         Synopsis (optional)
         <textarea
           value={synopsis}
           onChange={(e) => setSynopsis(e.target.value)}
           rows={3}
-          style={{ width: "100%" }}
+          className={styles.textarea}
         />
       </label>
 
-      <fieldset style={{ marginBottom: 12 }}>
-        <legend>Genres</legend>
+      <fieldset className={styles.fieldset}>
+        <legend className={styles.legend}>Genres</legend>
         {genres.map((g) => (
-          <label key={g.id} style={{ marginRight: 8 }}>
+          <label key={g.id} className={styles.checkboxLabel}>
             <input
               type="checkbox"
               checked={selectedGenreIds.includes(g.id)}
@@ -152,7 +154,7 @@ export function AddWorkPage() {
         ))}
       </fieldset>
 
-      <label style={{ display: "block", marginBottom: 12 }}>
+      <label className={styles.field}>
         Original language (optional)
         <select
           value={selectedLanguageId}
@@ -161,6 +163,7 @@ export function AddWorkPage() {
               e.target.value === "" ? "" : Number(e.target.value),
             )
           }
+          className={styles.select}
         >
           <option value="">-</option>
           {languages.map((l) => (
@@ -171,19 +174,20 @@ export function AddWorkPage() {
         </select>
       </label>
 
-      <label style={{ display: "block", marginBottom: 12 }}>
+      <label className={styles.field}>
         Word count (optional)
         <input
           type="number"
           value={wordCount}
           onChange={(e) => setWordCount(e.target.value)}
+          className={styles.input}
         />
       </label>
 
-      <button type="submit" disabled={saving}>
+      <button type="submit" disabled={saving} className={styles.submit}>
         {saving ? "Saving..." : "Add work"}
       </button>
-      {error && <p style={{ color: "red" }}></p>}
+      {error && <p className={styles.message}></p>}
     </form>
   );
 }

@@ -1,28 +1,24 @@
-import { Routes, Route, Link } from "react-router";
+import { Routes, Route } from "react-router";
+import { Home } from "./pages/Home";
 import { WorksList } from "./pages/WorksList";
 import { WorkDetail } from "./pages/WorkDetail";
-import { SearchBar } from "./components/SearchBar";
 import { SearchResults } from "./pages/SearchResults";
 import { LogWorkPage } from "./pages/LogWorkPage";
 import { AddWorkPage } from "./pages/AddWorkPage";
+import { Layout } from "./components/Layout";
 
 export default function App() {
   return (
-    <div>
-      <nav>
-        <Link to="/">Main</Link> | <Link to="/stories">Stories</Link> |
-        <Link to="/poetry"> Poetry </Link> | <Link to="/add">Add work</Link>
-        <SearchBar />
-      </nav>
-      <Routes>
-        <Route path="/" element={<WorksList />} />
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
         <Route path="/stories" element={<WorksList form="short_story" />} />
         <Route path="/poetry" element={<WorksList form="poetry" />} />
         <Route path="/search" element={<SearchResults />} />
         <Route path="/works/:id" element={<WorkDetail />} />
         <Route path="/works/:id/log" element={<LogWorkPage />} />
         <Route path="/add" element={<AddWorkPage />} />
-      </Routes>
-    </div>
+      </Route>
+    </Routes>
   );
 }

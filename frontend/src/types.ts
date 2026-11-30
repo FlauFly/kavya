@@ -4,6 +4,7 @@ export type Work = {
   form: "short_story" | "poetry";
   synopsis: string | null;
   word_count: number | null;
+  cover_url: string | null;
   authors: { id: number; name: string; bio: string | null };
   sources: {
     id: number;

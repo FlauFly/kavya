@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiGet } from "../lib/api";
 import { useClickOutside } from "../hooks/useClickOutside";
+import styles from "./SearchOrCreate.module.css";
 
 type Option = { id: number; name: string };
 
@@ -66,14 +67,14 @@ export function SearchOrCreate({
   }
 
   return (
-    <div ref={rootRef} style={{ position: "relative", marginBottom: 12 }}>
-      <label style={{ display: "block", marginBottom: 4 }}>
+    <div ref={rootRef} className={styles.wrapper}>
+      <label className={styles.label}>
         {label}
         {value && "id" in value && (
-          <span style={{ color: "green", marginLeft: 8 }}>✓ selected</span>
+          <span className={styles.selected}>✓ selected</span>
         )}
         {value && "newName" in value && (
-          <span style={{ color: "orange", marginLeft: 8 }}>
+          <span className={styles.willCreate}>
             will create "{value.newName}"
           </span>
         )}
@@ -86,41 +87,18 @@ export function SearchOrCreate({
           onChange(null);
         }}
         placeholder={placeholder ?? "Type to search..."}
-        style={{ width: "100%", padding: "6px" }}
+        className={styles.input}
       />
       {open && (
-        <ul
-          style={{
-            position: "absolute",
-            top: "100%",
-            left: 0,
-            right: 0,
-            background: "white",
-            border: "1px solid #ccc",
-            listStyle: "none",
-            padding: 0,
-            margin: "4px 0 0",
-            zIndex: 10,
-            maxHeight: 200,
-            overflow: "auto",
-          }}
-        >
+        <ul className={styles.dropdown}>
           {options.length === 0 ? (
-            <li style={{ padding: "6px 10px", color: "#000" }}>No matches</li>
+            <li className={styles.noMatches}>No matches</li>
           ) : (
             options.map((o) => (
               <li key={o.id}>
                 <button
                   onClick={() => pickExisting(o)}
-                  style={{
-                    width: "100%",
-                    textAlign: "left",
-                    padding: "6px 10px",
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    color: "#000",
-                  }}
+                  className={styles.option}
                 >
                   {o.name}
                 </button>
@@ -128,19 +106,8 @@ export function SearchOrCreate({
             ))
           )}
           {query.trim().length >= 2 && (
-            <li style={{ borderTop: "1px solid #eee" }}>
-              <button
-                onClick={pickNew}
-                style={{
-                  width: "100%",
-                  textAlign: "left",
-                  padding: "6px 10px",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  color: "#2563eb",
-                }}
-              >
+            <li className={styles.addNew}>
+              <button onClick={pickNew} className={styles.addNewButton}>
                 + Add "{query.trim()}"
               </button>
             </li>

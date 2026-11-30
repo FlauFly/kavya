@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { apiGet } from "../lib/api";
 import type { Work } from "../types";
+import styles from "./WorksList.module.css";
+import { CoverImage } from "../components/CoverImage";
 
 type Props = { form?: "short_story" | "poetry" };
 
@@ -19,22 +21,35 @@ export function WorksList({ form }: Props) {
       .finally(() => setLoading(false));
   }, [form]);
 
+  const themeClass =
+    form === "poetry"
+      ? "theme-poetry"
+      : form === "short_story"
+        ? "theme-stories"
+        : "";
+
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
 
   return (
-    <div>
-      <h1>
+    <div className={themeClass}>
+      <h1 className={styles.heading}>
         {form === "poetry"
           ? "Poetry"
           : form === "short_story"
             ? "Short stories"
             : "All works"}
       </h1>
-      <ul>
+      <ul className={styles.list}>
         {works.map((w) => (
-          <li key={w.id}>
-            <Link to={`/works/${w.id}`}>{w.title}</Link> - {w.authors.name}
+          <li key={w.id} className={styles.item}>
+            <CoverImage src={w.cover_url} title={w.title} size="sm" />
+            <div className={styles.itemBody}>
+              <Link to={`/works/${w.id}`} className={styles.link}>
+                {w.title}
+              </Link>
+              <span className={styles.author}>{w.authors.name}</span>
+            </div>
           </li>
         ))}
       </ul>

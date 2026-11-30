@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { apiGet, apiPatch, apiPost } from "../lib/api";
+import { MultiSelect } from "./MultiSelect";
+import styles from "./LogForm.module.css";
 
 type Mood = { id: number; name: string };
 type Language = { id: number; code: string; name: string };
@@ -20,7 +22,7 @@ export function LogForm({ workId, onSaved }: Props) {
   const [languages, setLanguages] = useState<Language[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const [status, setStatus] = useState<"want_to_read" | "read">("want_to_read");
+  const [status, setStatus] = useState<"want_to_read" | "read">("read");
   const [review, setReview] = useState("");
   const [selectedMoodIds, setSelectedMoodIds] = useState<number[]>([]);
   const [selectedLanguageIds, setSelectedLanguageIds] = useState<number[]>([]);
@@ -89,34 +91,36 @@ export function LogForm({ workId, onSaved }: Props) {
   if (loading) return <p>Loading log...</p>;
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className={styles.form}>
       <h3>{existing ? "Edit your log" : "Log this work"}</h3>
 
-      <label>
+      <label className={styles.field}>
         Status:{" "}
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value as "want_to_read" | "read")}
+          className={styles.select}
         >
           <option value="want_to_read">Want to read</option>
           <option value="read">Read</option>
         </select>
       </label>
 
-      <label>
+      <label className={styles.field}>
         Review:
         <textarea
           value={review}
           onChange={(e) => setReview(e.target.value)}
           maxLength={1000}
           rows={3}
+          className={styles.textarea}
         />
       </label>
 
-      <fieldset>
-        <legend>Moods</legend>
+      <fieldset className={styles.fieldset}>
+        <legend className={styles.legend}>Moods</legend>
         {moods.map((m) => (
-          <label key={m.id} style={{ marginRight: 8 }}>
+          <label key={m.id} className={styles.checkboxLabel}>
             <input
               type="checkbox"
               checked={selectedMoodIds.includes(m.id)}
@@ -127,26 +131,17 @@ export function LogForm({ workId, onSaved }: Props) {
         ))}
       </fieldset>
 
-      <fieldset>
-        <legend>Read in</legend>
-        {languages.map((l) => (
-          <label key={l.id} style={{ marginRight: 8 }}>
-            <input
-              type="checkbox"
-              checked={selectedLanguageIds.includes(l.id)}
-              onChange={() =>
-                toggle(l.id, selectedLanguageIds, setSelectedLanguageIds)
-              }
-            />
-            {l.name}
-          </label>
-        ))}
-      </fieldset>
+      <MultiSelect
+        label="Read in"
+        endpoint="/languages"
+        selectedIds={selectedLanguageIds}
+        onChange={setSelectedLanguageIds}
+      />
 
-      <button type="submit" disabled={saving}>
+      <button type="submit" disabled={saving} className={styles.submit}>
         {saving ? "Saving..." : existing ? "Save changes" : "Log work"}
       </button>
-      {message && <p>{message}</p>}
+      {message && <p className={styles.message}>{message}</p>}
     </form>
   );
 }

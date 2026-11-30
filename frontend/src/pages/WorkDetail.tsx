@@ -3,6 +3,9 @@ import { useParams, Link } from "react-router";
 import { apiGet } from "../lib/api";
 import type { Work } from "../types";
 import { ShelfButton } from "../components/ShelfButton";
+import { CoverImage } from "../components/CoverImage";
+import { resolveCover } from "../lib/cover";
+import styles from "./WorkDetail.module.css";
 
 export function WorkDetail() {
   const { id } = useParams();
@@ -36,12 +39,19 @@ export function WorkDetail() {
   if (error) return <p>Error: {error}</p>;
   if (!work) return <p>Work not found</p>;
 
+  const themeClass = work.form === "poetry" ? "theme-poetry" : "theme-story";
+
   return (
-    <div>
+    <div className={themeClass}>
       <Link to="/">← Back to works</Link>
-      <h1>{work.title}</h1>
-      <p>
-        by <strong>{work.authors.name}</strong>
+      <div className={styles.detailHeader}>
+        <div className={styles.coverWrap}>
+          <CoverImage src={resolveCover(work)} title={work.title} size="lg" />
+        </div>
+        <h1 className={styles.title}>{work.title}</h1>
+      </div>
+      <p className={styles.meta}>
+        by <strong className={styles.author}>{work.authors.name}</strong>
         {" · "}
         {work.form === "poetry" ? "Poetry" : "Short story"}
       </p>
@@ -49,28 +59,40 @@ export function WorkDetail() {
       {work.synopsis && <p>{work.synopsis}</p>}
 
       {work.genres.length > 0 && (
-        <p>Genres: {work.genres.map((g) => g.name).join(", ")}</p>
+        <p>
+          <span className={styles.label}>Genres</span>:{" "}
+          {work.genres.map((g) => g.name).join(", ")}
+        </p>
       )}
 
       {work.sources.length > 0 && (
-        <p>Published in: {work.sources.map((s) => s.name).join(", ")}</p>
+        <p>
+          <span className={styles.label}>Published in</span>:{" "}
+          {work.sources.map((s) => s.name).join(", ")}
+        </p>
       )}
 
       {work.moods.length > 0 && (
-        <div>
-          <h3>Moods</h3>
-          <ul>
+        <section className={styles.section}>
+          <h3 className={styles.label}>Moods</h3>
+          <ul className={styles.moods}>
             {work.moods.map((m) => (
-              <li key={m.id}>
+              <li key={m.id} className={styles.mood}>
                 {m.name} ({m.readers} {m.readers === 1 ? "reader" : "readers"})
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
 
-      {work.word_count && <p>Word count: {work.word_count}</p>}
-      <ShelfButton workId={work.id} log={log} onChanged={fetchLog} />
+      {work.word_count && (
+        <p>
+          <span className={styles.label}>Word count</span>: {work.word_count}
+        </p>
+      )}
+      <div className={styles.section}>
+        <ShelfButton workId={work.id} log={log} onChanged={fetchLog} />
+      </div>
     </div>
   );
 }

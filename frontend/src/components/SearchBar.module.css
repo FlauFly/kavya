@@ -1,0 +1,59 @@
+.wrapper {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: var(--space-xs);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  list-style: none;
+  padding: 0;
+  z-index: 10;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.resultItem a {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.resultItem a:hover {
+  background: var(--accent-soft);
+}
+
+.formEm {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.viewAll {
+  border-top: 1px solid var(--border);
+}
+
+.viewAll a {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--accent);
+  font-weight: 600;
+}
