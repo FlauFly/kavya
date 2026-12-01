@@ -20,7 +20,6 @@ type Props = { workId: number; onSaved?: () => void };
 export function LogForm({ workId, onSaved }: Props) {
   const [existing, setExisting] = useState<Log | null>(null);
   const [moods, setMoods] = useState<Mood[]>([]);
-  const [languages, setLanguages] = useState<Language[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [status, setStatus] = useState<"want_to_read" | "read">("read");
@@ -33,12 +32,12 @@ export function LogForm({ workId, onSaved }: Props) {
   useEffect(() => {
     Promise.all([
       apiGet<Mood[]>("/moods"),
-      apiGet<Language[]>("/languages"),
+
       apiGet<Log | null>(`/user-work-logs?work_id=${workId}`),
     ])
-      .then(([m, l, log]) => {
+      .then(([m, log]) => {
         setMoods(m);
-        setLanguages(l);
+
         setExisting(log);
         if (log) {
           setStatus(log.status);
