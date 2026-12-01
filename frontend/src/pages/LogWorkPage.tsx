@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from "react-router";
 import { apiGet } from "../lib/api";
 import type { Work } from "../types";
 import { LogForm } from "../components/LogForm";
+import { Loading } from "../components/Loading";
 
 export function LogWorkPage() {
   const { id } = useParams();
@@ -19,7 +20,7 @@ export function LogWorkPage() {
       .finally(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loading message="Loading..." />;
   if (error) return <p>Error: {error}</p>;
   if (!work) return <p>Work not found</p>;
 

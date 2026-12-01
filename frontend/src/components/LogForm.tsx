@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { apiGet, apiPatch, apiPost } from "../lib/api";
 import { MultiSelect } from "./MultiSelect";
+import { Loading } from "./Loading";
 import styles from "./LogForm.module.css";
 
 type Mood = { id: number; name: string };
@@ -88,7 +89,7 @@ export function LogForm({ workId, onSaved }: Props) {
     }
   }
 
-  if (loading) return <p>Loading log...</p>;
+  if (loading) return <Loading message="Loading log..." />;
 
   return (
     <form onSubmit={handleSubmit} className={styles.form}>

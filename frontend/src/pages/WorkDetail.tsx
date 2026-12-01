@@ -4,6 +4,7 @@ import { apiGet } from "../lib/api";
 import type { Work } from "../types";
 import { ShelfButton } from "../components/ShelfButton";
 import { CoverImage } from "../components/CoverImage";
+import { Loading } from "../components/Loading";
 import { resolveCover } from "../lib/cover";
 import styles from "./WorkDetail.module.css";
 
@@ -35,7 +36,7 @@ export function WorkDetail() {
     fetchLog();
   }, [fetchLog]);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loading message="Loading work..." />;
   if (error) return <p>Error: {error}</p>;
   if (!work) return <p>Work not found</p>;
 

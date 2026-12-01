@@ -4,6 +4,7 @@ import { apiGet } from "../lib/api";
 import type { Work } from "../types";
 import styles from "./WorksList.module.css";
 import { CoverImage } from "../components/CoverImage";
+import { Loading } from "../components/Loading";
 
 type Props = { form?: "short_story" | "poetry" };
 
@@ -28,7 +29,7 @@ export function WorksList({ form }: Props) {
         ? "theme-stories"
         : "";
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loading message="Loading works..." />;
   if (error) return <p>Error: {error}</p>;
 
   return (

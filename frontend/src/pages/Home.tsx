@@ -1,7 +1,14 @@
+import { useEffect } from "react";
 import { Link } from "react-router";
+import { BASE_URL } from "../lib/api";
 import styles from "./Home.module.css";
 
 export function Home() {
+  useEffect(() => {
+    // Fire and forget, starts the backend waking up while the user reads landing page
+    fetch(`${BASE_URL}/health`).catch(() => {});
+  }, []);
+
   return (
     <div className={styles.home}>
       <h1 className={styles.title}>Kavya</h1>

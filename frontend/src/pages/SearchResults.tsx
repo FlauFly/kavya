@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router";
 import { apiGet } from "../lib/api";
+import { Loading } from "../components/Loading";
 import type { Work } from "../types";
 
 export function SearchResults() {
@@ -20,7 +21,7 @@ export function SearchResults() {
   }, [q]);
 
   if (!q) return <p>Enter a search term</p>;
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loading message="Searching..." />;
   if (error) return <p>Error: {error}</p>;
 
   return (
