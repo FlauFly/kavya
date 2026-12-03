@@ -1,0 +1,18 @@
+import { defineConfig } from "@neon/config/v1";
+
+export default defineConfig({
+  buckets: {
+    "kavya-covers": {},
+  },
+  auth: false,
+  branch: (branch) => {
+    if (branch.isDefault) {
+      return {};
+    }
+    if (!branch.exists) {
+      return { ttl: "7d" };
+    }
+    // Existing branch: no changes
+    return {};
+  },
+});
