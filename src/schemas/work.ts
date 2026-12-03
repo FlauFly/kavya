@@ -9,6 +9,7 @@ export const createWorkSchema = z.object({
   word_count: z.number().int().positive().nullable().optional(),
   source_ids: z.array(z.number().int().positive()).max(20).optional(),
   genre_ids: z.array(z.number().int().positive()).max(20).optional(),
+  cover_url: z.url().max(2000).nullable().optional(),
 });
 
 export type CreateWorkInput = z.infer<typeof createWorkSchema>;

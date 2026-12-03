@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { apiGet, apiPost } from "../lib/api";
+import { ImageUpload } from "../components/ImageUpload";
 import { SearchOrCreate, type Selection } from "../components/SearchOrCreate";
 import styles from "./AddWorkPage.module.css";
 
@@ -20,6 +21,7 @@ export function AddWorkPage() {
   const [selectedLanguageId, setSelectedLanguageId] = useState<number | "">("");
   const [synopsis, setSynopsis] = useState("");
   const [wordCount, setWordCount] = useState("");
+  const [coverUrl, setCoverUrl] = useState<string | null>(null);
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -77,6 +79,7 @@ export function AddWorkPage() {
         word_count: wordCount === "" ? null : Number(wordCount),
         source_ids: sourceId ? [sourceId] : [],
         genre_ids: selectedGenreIds,
+        cover_url: coverUrl,
       });
       navigate(`/works/${work.id}`);
     } catch (e) {
@@ -123,6 +126,11 @@ export function AddWorkPage() {
         value={source}
         onChange={setSource}
       />
+
+      <label className={styles.field}>
+        Cover image (optional)
+        <ImageUpload onUploaded={(url) => setCoverUrl(url)} />
+      </label>
 
       <label className={styles.field}>
         Synopsis (optional)

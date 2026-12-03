@@ -7,6 +7,7 @@ import { sourcesRouter } from "./routes/sources";
 import { moodsRouter } from "./routes/moods";
 import { languagesRouter } from "./routes/languages";
 import { userWorkLogsRouter } from "./routes/user-work-logs";
+import { UploadRouter } from "./routes/upload";
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.use("/sources", sourcesRouter);
 app.use("/moods", moodsRouter);
 app.use("/languages", languagesRouter);
 app.use("/user-work-logs", userWorkLogsRouter);
+app.use("/upload-url", UploadRouter);
 
 // 404 handler, no routes find
 app.use((req, res) => {
