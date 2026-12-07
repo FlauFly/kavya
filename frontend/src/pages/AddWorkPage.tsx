@@ -2,11 +2,11 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { apiGet, apiPost } from "../lib/api";
 import { ImageUpload } from "../components/ImageUpload";
-import { SearchOrCreate, type Selection } from "../components/SearchOrCreate";
+import { SearchOrCreate } from "../components/SearchOrCreate";
+import type { NamedEntity, Language, Selection } from "../types";
 import styles from "./AddWorkPage.module.css";
 
-type Genre = { id: number; name: string };
-type Language = { id: number; code: string; name: string };
+type Genre = NamedEntity;
 
 export function AddWorkPage() {
   const navigate = useNavigate();

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { prisma } from "../db";
-import { createWorkSchema } from "../schemas/work";
+import { createWorkSchema, updateWorkSchema } from "../schemas/work";
 import z from "zod";
 
 const router = Router();
@@ -164,6 +164,35 @@ router.post("/", async (req, res, next) => {
       return created;
     });
     res.status(201).json(work);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// PATCH /route/:id
+router.patch("/:id", async (req, res, next) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: { message: "Invalid id" } });
+  }
+
+  const parsed = updateWorkSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: z.flattenError(parsed.error) });
+  }
+
+  try {
+    const existing = await prisma.works.findUnique({ where: { id } });
+    if (!existing) {
+      return res.status(404).json({ error: { message: "Work not found" } });
+    }
+
+    const work = await prisma.works.update({
+      where: { id },
+      data: parsed.data,
+      include: { authors: true },
+    });
+    res.json(work);
   } catch (error) {
     next(error);
   }

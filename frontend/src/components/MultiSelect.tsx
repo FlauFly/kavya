@@ -2,8 +2,9 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import { apiGet } from "../lib/api";
 import styles from "./MultiSelect.module.css";
 import { useClickOutside } from "../hooks/useClickOutside";
+import type { NamedEntity } from "../types";
 
-type Option = { id: number; name: string };
+type Option = NamedEntity;
 
 type Props = {
   label: string;

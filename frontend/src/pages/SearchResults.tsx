@@ -2,19 +2,19 @@ import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router";
 import { apiGet } from "../lib/api";
 import { Loading } from "../components/Loading";
-import type { Work } from "../types";
+import type { WorkListItem } from "../types";
 
 export function SearchResults() {
   const [params] = useSearchParams();
   const q = params.get("q") ?? "";
-  const [works, setWorks] = useState<Work[]>([]);
+  const [works, setWorks] = useState<WorkListItem[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!q) return;
     setLoading(true);
-    apiGet<Work[]>(`/works?search=${encodeURIComponent(q)}&limit=50`)
+    apiGet<WorkListItem[]>(`/works?search=${encodeURIComponent(q)}&limit=50`)
       .then(setWorks)
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));

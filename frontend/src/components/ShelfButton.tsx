@@ -2,13 +2,12 @@ import { useState, useRef, useCallback } from "react";
 import { useNavigate } from "react-router";
 import { apiPost, apiPatch, apiDelete } from "../lib/api";
 import { useClickOutside } from "../hooks/useClickOutside";
+import type { LogSummary } from "../types";
 import styles from "./ShelfButton.module.css";
-
-type Log = { id: number; status: "want_to_read" | "read" };
 
 type Props = {
   workId: number;
-  log: Log | null;
+  log: LogSummary | null;
   onChanged: () => void;
 };
 

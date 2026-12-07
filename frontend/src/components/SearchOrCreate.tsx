@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { apiGet } from "../lib/api";
 import { useClickOutside } from "../hooks/useClickOutside";
+import type { NamedEntity, Selection } from "../types";
 import styles from "./SearchOrCreate.module.css";
 
-type Option = { id: number; name: string };
-
-export type Selection = { id: number } | { newName: string } | null;
+type Option = NamedEntity;
 
 type Props = {
   label: string;

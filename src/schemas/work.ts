@@ -12,4 +12,13 @@ export const createWorkSchema = z.object({
   cover_url: z.url().max(2000).nullable().optional(),
 });
 
+export const updateWorkSchema = z.object({
+  title: z.string().min(1).max(500).optional(),
+  form: z.enum(["short_story", "poetry"]).optional(),
+  original_language_id: z.number().int().positive().nullable().optional(),
+  synopsis: z.string().max(5000).nullable().optional(),
+  word_count: z.number().int().positive().nullable().optional(),
+  cover_url: z.url().max(2000).nullable().optional(),
+});
+
 export type CreateWorkInput = z.infer<typeof createWorkSchema>;

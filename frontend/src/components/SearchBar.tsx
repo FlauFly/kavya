@@ -2,18 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { apiGet } from "../lib/api";
 import { useClickOutside } from "../hooks/useClickOutside";
+import type { WorkListItem } from "../types";
 import styles from "./SearchBar.module.css";
-
-type SearchResult = {
-  id: number;
-  title: string;
-  form: "short_story" | "poetry";
-  authors: { name: string };
-};
 
 export function SearchBar() {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<WorkListItem[]>([]);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -27,7 +21,7 @@ export function SearchBar() {
     }
 
     const handle = setTimeout(() => {
-      apiGet<SearchResult[]>(
+      apiGet<WorkListItem[]>(
         `/works?search=${encodeURIComponent(trimmed)}&limit=5`,
       )
         .then((r) => {

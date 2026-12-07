@@ -2,19 +2,10 @@ import { useState, useEffect } from "react";
 import { apiGet, apiPatch, apiPost } from "../lib/api";
 import { MultiSelect } from "./MultiSelect";
 import { Loading } from "./Loading";
+import type { NamedEntity, Log } from "../types";
 import styles from "./LogForm.module.css";
 
-type Mood = { id: number; name: string };
-type Language = { id: number; code: string; name: string };
-type Log = {
-  id: number;
-  status: "want_to_read" | "read";
-  read_at: string | null;
-  review: string | null;
-  moods: Mood[];
-  languages: Language[];
-};
-
+type Mood = NamedEntity;
 type Props = { workId: number; onSaved?: () => void };
 
 export function LogForm({ workId, onSaved }: Props) {

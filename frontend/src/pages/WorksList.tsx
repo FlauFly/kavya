@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { apiGet } from "../lib/api";
-import type { Work } from "../types";
+import type { WorkListItem } from "../types";
 import styles from "./WorksList.module.css";
 import { CoverImage } from "../components/CoverImage";
 import { Loading } from "../components/Loading";
@@ -9,14 +9,14 @@ import { Loading } from "../components/Loading";
 type Props = { form?: "short_story" | "poetry" };
 
 export function WorksList({ form }: Props) {
-  const [works, setWorks] = useState<Work[]>([]);
+  const [works, setWorks] = useState<WorkListItem[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const qs = form ? `?form=${form}` : "";
     setLoading(true);
-    apiGet<Work[]>(`/works${qs}`)
+    apiGet<WorkListItem[]>(`/works${qs}`)
       .then(setWorks)
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
