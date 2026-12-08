@@ -8,6 +8,7 @@ import { AddWorkPage } from "./pages/AddWorkPage";
 import { Layout } from "./components/Layout";
 import { AuthorDetail } from "./pages/AuthorDetail";
 import { SourceDetail } from "./pages/SourceDetail";
+import { RequireAuth } from "./components/RequireAuth";
 
 export default function App() {
   return (
@@ -22,6 +23,11 @@ export default function App() {
         <Route path="/add" element={<AddWorkPage />} />
         <Route path="/authors/:id" element={<AuthorDetail />} />
         <Route path="/sources/:id" element={<SourceDetail />} />
+
+        <Route element={<RequireAuth />}>
+          <Route path="/add" element={<AddWorkPage />} />
+          <Route path="/works/:id/log" element={<LogWorkPage />} />
+        </Route>
       </Route>
     </Routes>
   );

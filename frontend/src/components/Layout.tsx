@@ -1,5 +1,6 @@
 import { NavLink, Link, Outlet } from "react-router";
 import { SearchBar } from "./SearchBar";
+import { AuthNav } from "./AuthNav";
 import styles from "./Layout.module.css";
 
 export function Layout() {
@@ -35,8 +36,11 @@ export function Layout() {
             Add work
           </NavLink>
         </nav>
-        <div className={styles.search}>
-          <SearchBar />
+        <div className={styles.headerRight}>
+          <div className={styles.search}>
+            <SearchBar />
+          </div>
+          <AuthNav />
         </div>
       </header>
       <main className={styles.main}>
