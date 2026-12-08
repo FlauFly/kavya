@@ -15,7 +15,7 @@ const app = express();
 
 // Middleware
 app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
-app.all("/api/auth/*", toNodeHandler(auth));
+app.all("/api/auth/*splat", toNodeHandler(auth));
 app.use(express.json());
 
 // Routes
