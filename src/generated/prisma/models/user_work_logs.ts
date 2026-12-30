@@ -28,88 +28,84 @@ export type AggregateUser_work_logs = {
 
 export type User_work_logsAvgAggregateOutputType = {
   id: number | null
-  user_id: number | null
   work_id: number | null
 }
 
 export type User_work_logsSumAggregateOutputType = {
   id: number | null
-  user_id: number | null
   work_id: number | null
 }
 
 export type User_work_logsMinAggregateOutputType = {
   id: number | null
-  user_id: number | null
   work_id: number | null
   status: $Enums.log_status | null
   read_at: Date | null
   created_at: Date | null
   review: string | null
+  user_id: string | null
 }
 
 export type User_work_logsMaxAggregateOutputType = {
   id: number | null
-  user_id: number | null
   work_id: number | null
   status: $Enums.log_status | null
   read_at: Date | null
   created_at: Date | null
   review: string | null
+  user_id: string | null
 }
 
 export type User_work_logsCountAggregateOutputType = {
   id: number
-  user_id: number
   work_id: number
   status: number
   read_at: number
   created_at: number
   review: number
+  user_id: number
   _all: number
 }
 
 
 export type User_work_logsAvgAggregateInputType = {
   id?: true
-  user_id?: true
   work_id?: true
 }
 
 export type User_work_logsSumAggregateInputType = {
   id?: true
-  user_id?: true
   work_id?: true
 }
 
 export type User_work_logsMinAggregateInputType = {
   id?: true
-  user_id?: true
   work_id?: true
   status?: true
   read_at?: true
   created_at?: true
   review?: true
+  user_id?: true
 }
 
 export type User_work_logsMaxAggregateInputType = {
   id?: true
-  user_id?: true
   work_id?: true
   status?: true
   read_at?: true
   created_at?: true
   review?: true
+  user_id?: true
 }
 
 export type User_work_logsCountAggregateInputType = {
   id?: true
-  user_id?: true
   work_id?: true
   status?: true
   read_at?: true
   created_at?: true
   review?: true
+  user_id?: true
   _all?: true
 }
 
@@ -201,12 +197,12 @@ export type user_work_logsGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 
 export type User_work_logsGroupByOutputType = {
   id: number
-  user_id: number
   work_id: number
   status: $Enums.log_status
   read_at: Date | null
   created_at: Date
   review: string | null
+  user_id: string
   _count: User_work_logsCountAggregateOutputType | null
   _avg: User_work_logsAvgAggregateOutputType | null
   _sum: User_work_logsSumAggregateOutputType | null
@@ -234,29 +230,29 @@ export type user_work_logsWhereInput = {
   OR?: Prisma.user_work_logsWhereInput[]
   NOT?: Prisma.user_work_logsWhereInput | Prisma.user_work_logsWhereInput[]
   id?: Prisma.IntFilter<"user_work_logs"> | number
-  user_id?: Prisma.IntFilter<"user_work_logs"> | number
   work_id?: Prisma.IntFilter<"user_work_logs"> | number
   status?: Prisma.Enumlog_statusFilter<"user_work_logs"> | $Enums.log_status
   read_at?: Prisma.DateTimeNullableFilter<"user_work_logs"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"user_work_logs"> | Date | string
   review?: Prisma.StringNullableFilter<"user_work_logs"> | string | null
+  user_id?: Prisma.StringFilter<"user_work_logs"> | string
   log_languages?: Prisma.Log_languagesListRelationFilter
   log_moods?: Prisma.Log_moodsListRelationFilter
-  users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  users?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   works?: Prisma.XOR<Prisma.WorksScalarRelationFilter, Prisma.worksWhereInput>
 }
 
 export type user_work_logsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  user_id?: Prisma.SortOrder
   work_id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   read_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   review?: Prisma.SortOrderInput | Prisma.SortOrder
+  user_id?: Prisma.SortOrder
   log_languages?: Prisma.log_languagesOrderByRelationAggregateInput
   log_moods?: Prisma.log_moodsOrderByRelationAggregateInput
-  users?: Prisma.usersOrderByWithRelationInput
+  users?: Prisma.UserOrderByWithRelationInput
   works?: Prisma.worksOrderByWithRelationInput
 }
 
@@ -266,26 +262,26 @@ export type user_work_logsWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.user_work_logsWhereInput | Prisma.user_work_logsWhereInput[]
   OR?: Prisma.user_work_logsWhereInput[]
   NOT?: Prisma.user_work_logsWhereInput | Prisma.user_work_logsWhereInput[]
-  user_id?: Prisma.IntFilter<"user_work_logs"> | number
   work_id?: Prisma.IntFilter<"user_work_logs"> | number
   status?: Prisma.Enumlog_statusFilter<"user_work_logs"> | $Enums.log_status
   read_at?: Prisma.DateTimeNullableFilter<"user_work_logs"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"user_work_logs"> | Date | string
   review?: Prisma.StringNullableFilter<"user_work_logs"> | string | null
+  user_id?: Prisma.StringFilter<"user_work_logs"> | string
   log_languages?: Prisma.Log_languagesListRelationFilter
   log_moods?: Prisma.Log_moodsListRelationFilter
-  users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
+  users?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   works?: Prisma.XOR<Prisma.WorksScalarRelationFilter, Prisma.worksWhereInput>
 }, "id" | "user_id_work_id">
 
 export type user_work_logsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  user_id?: Prisma.SortOrder
   work_id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   read_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   review?: Prisma.SortOrderInput | Prisma.SortOrder
+  user_id?: Prisma.SortOrder
   _count?: Prisma.user_work_logsCountOrderByAggregateInput
   _avg?: Prisma.user_work_logsAvgOrderByAggregateInput
   _max?: Prisma.user_work_logsMaxOrderByAggregateInput
@@ -298,12 +294,12 @@ export type user_work_logsScalarWhereWithAggregatesInput = {
   OR?: Prisma.user_work_logsScalarWhereWithAggregatesInput[]
   NOT?: Prisma.user_work_logsScalarWhereWithAggregatesInput | Prisma.user_work_logsScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"user_work_logs"> | number
-  user_id?: Prisma.IntWithAggregatesFilter<"user_work_logs"> | number
   work_id?: Prisma.IntWithAggregatesFilter<"user_work_logs"> | number
   status?: Prisma.Enumlog_statusWithAggregatesFilter<"user_work_logs"> | $Enums.log_status
   read_at?: Prisma.DateTimeNullableWithAggregatesFilter<"user_work_logs"> | Date | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"user_work_logs"> | Date | string
   review?: Prisma.StringNullableWithAggregatesFilter<"user_work_logs"> | string | null
+  user_id?: Prisma.StringWithAggregatesFilter<"user_work_logs"> | string
 }
 
 export type user_work_logsCreateInput = {
@@ -313,18 +309,18 @@ export type user_work_logsCreateInput = {
   review?: string | null
   log_languages?: Prisma.log_languagesCreateNestedManyWithoutUser_work_logsInput
   log_moods?: Prisma.log_moodsCreateNestedManyWithoutUser_work_logsInput
-  users: Prisma.usersCreateNestedOneWithoutUser_work_logsInput
+  users: Prisma.UserCreateNestedOneWithoutUser_work_logsInput
   works: Prisma.worksCreateNestedOneWithoutUser_work_logsInput
 }
 
 export type user_work_logsUncheckedCreateInput = {
   id?: number
-  user_id: number
   work_id: number
   status?: $Enums.log_status
   read_at?: Date | string | null
   created_at?: Date | string
   review?: string | null
+  user_id: string
   log_languages?: Prisma.log_languagesUncheckedCreateNestedManyWithoutUser_work_logsInput
   log_moods?: Prisma.log_moodsUncheckedCreateNestedManyWithoutUser_work_logsInput
 }
@@ -336,30 +332,30 @@ export type user_work_logsUpdateInput = {
   review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   log_languages?: Prisma.log_languagesUpdateManyWithoutUser_work_logsNestedInput
   log_moods?: Prisma.log_moodsUpdateManyWithoutUser_work_logsNestedInput
-  users?: Prisma.usersUpdateOneRequiredWithoutUser_work_logsNestedInput
+  users?: Prisma.UserUpdateOneRequiredWithoutUser_work_logsNestedInput
   works?: Prisma.worksUpdateOneRequiredWithoutUser_work_logsNestedInput
 }
 
 export type user_work_logsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   work_id?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
   read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
   log_languages?: Prisma.log_languagesUncheckedUpdateManyWithoutUser_work_logsNestedInput
   log_moods?: Prisma.log_moodsUncheckedUpdateManyWithoutUser_work_logsNestedInput
 }
 
 export type user_work_logsCreateManyInput = {
   id?: number
-  user_id: number
   work_id: number
   status?: $Enums.log_status
   read_at?: Date | string | null
   created_at?: Date | string
   review?: string | null
+  user_id: string
 }
 
 export type user_work_logsUpdateManyMutationInput = {
@@ -371,12 +367,12 @@ export type user_work_logsUpdateManyMutationInput = {
 
 export type user_work_logsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   work_id?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
   read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type User_work_logsScalarRelationFilter = {
@@ -385,49 +381,47 @@ export type User_work_logsScalarRelationFilter = {
 }
 
 export type user_work_logsUser_idWork_idCompoundUniqueInput = {
-  user_id: number
+  user_id: string
   work_id: number
 }
 
 export type user_work_logsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  user_id?: Prisma.SortOrder
   work_id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   read_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   review?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type user_work_logsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  user_id?: Prisma.SortOrder
   work_id?: Prisma.SortOrder
 }
 
 export type user_work_logsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  user_id?: Prisma.SortOrder
   work_id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   read_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   review?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type user_work_logsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  user_id?: Prisma.SortOrder
   work_id?: Prisma.SortOrder
   status?: Prisma.SortOrder
   read_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   review?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type user_work_logsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  user_id?: Prisma.SortOrder
   work_id?: Prisma.SortOrder
 }
 
@@ -461,48 +455,6 @@ export type Enumlog_statusFieldUpdateOperationsInput = {
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
-}
-
-export type user_work_logsCreateNestedManyWithoutUsersInput = {
-  create?: Prisma.XOR<Prisma.user_work_logsCreateWithoutUsersInput, Prisma.user_work_logsUncheckedCreateWithoutUsersInput> | Prisma.user_work_logsCreateWithoutUsersInput[] | Prisma.user_work_logsUncheckedCreateWithoutUsersInput[]
-  connectOrCreate?: Prisma.user_work_logsCreateOrConnectWithoutUsersInput | Prisma.user_work_logsCreateOrConnectWithoutUsersInput[]
-  createMany?: Prisma.user_work_logsCreateManyUsersInputEnvelope
-  connect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-}
-
-export type user_work_logsUncheckedCreateNestedManyWithoutUsersInput = {
-  create?: Prisma.XOR<Prisma.user_work_logsCreateWithoutUsersInput, Prisma.user_work_logsUncheckedCreateWithoutUsersInput> | Prisma.user_work_logsCreateWithoutUsersInput[] | Prisma.user_work_logsUncheckedCreateWithoutUsersInput[]
-  connectOrCreate?: Prisma.user_work_logsCreateOrConnectWithoutUsersInput | Prisma.user_work_logsCreateOrConnectWithoutUsersInput[]
-  createMany?: Prisma.user_work_logsCreateManyUsersInputEnvelope
-  connect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-}
-
-export type user_work_logsUpdateManyWithoutUsersNestedInput = {
-  create?: Prisma.XOR<Prisma.user_work_logsCreateWithoutUsersInput, Prisma.user_work_logsUncheckedCreateWithoutUsersInput> | Prisma.user_work_logsCreateWithoutUsersInput[] | Prisma.user_work_logsUncheckedCreateWithoutUsersInput[]
-  connectOrCreate?: Prisma.user_work_logsCreateOrConnectWithoutUsersInput | Prisma.user_work_logsCreateOrConnectWithoutUsersInput[]
-  upsert?: Prisma.user_work_logsUpsertWithWhereUniqueWithoutUsersInput | Prisma.user_work_logsUpsertWithWhereUniqueWithoutUsersInput[]
-  createMany?: Prisma.user_work_logsCreateManyUsersInputEnvelope
-  set?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-  disconnect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-  delete?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-  connect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-  update?: Prisma.user_work_logsUpdateWithWhereUniqueWithoutUsersInput | Prisma.user_work_logsUpdateWithWhereUniqueWithoutUsersInput[]
-  updateMany?: Prisma.user_work_logsUpdateManyWithWhereWithoutUsersInput | Prisma.user_work_logsUpdateManyWithWhereWithoutUsersInput[]
-  deleteMany?: Prisma.user_work_logsScalarWhereInput | Prisma.user_work_logsScalarWhereInput[]
-}
-
-export type user_work_logsUncheckedUpdateManyWithoutUsersNestedInput = {
-  create?: Prisma.XOR<Prisma.user_work_logsCreateWithoutUsersInput, Prisma.user_work_logsUncheckedCreateWithoutUsersInput> | Prisma.user_work_logsCreateWithoutUsersInput[] | Prisma.user_work_logsUncheckedCreateWithoutUsersInput[]
-  connectOrCreate?: Prisma.user_work_logsCreateOrConnectWithoutUsersInput | Prisma.user_work_logsCreateOrConnectWithoutUsersInput[]
-  upsert?: Prisma.user_work_logsUpsertWithWhereUniqueWithoutUsersInput | Prisma.user_work_logsUpsertWithWhereUniqueWithoutUsersInput[]
-  createMany?: Prisma.user_work_logsCreateManyUsersInputEnvelope
-  set?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-  disconnect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-  delete?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-  connect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
-  update?: Prisma.user_work_logsUpdateWithWhereUniqueWithoutUsersInput | Prisma.user_work_logsUpdateWithWhereUniqueWithoutUsersInput[]
-  updateMany?: Prisma.user_work_logsUpdateManyWithWhereWithoutUsersInput | Prisma.user_work_logsUpdateManyWithWhereWithoutUsersInput[]
-  deleteMany?: Prisma.user_work_logsScalarWhereInput | Prisma.user_work_logsScalarWhereInput[]
 }
 
 export type user_work_logsCreateNestedManyWithoutWorksInput = {
@@ -561,24 +513,66 @@ export type user_work_logsUpdateOneRequiredWithoutLog_moodsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.user_work_logsUpdateToOneWithWhereWithoutLog_moodsInput, Prisma.user_work_logsUpdateWithoutLog_moodsInput>, Prisma.user_work_logsUncheckedUpdateWithoutLog_moodsInput>
 }
 
+export type user_work_logsCreateNestedManyWithoutUsersInput = {
+  create?: Prisma.XOR<Prisma.user_work_logsCreateWithoutUsersInput, Prisma.user_work_logsUncheckedCreateWithoutUsersInput> | Prisma.user_work_logsCreateWithoutUsersInput[] | Prisma.user_work_logsUncheckedCreateWithoutUsersInput[]
+  connectOrCreate?: Prisma.user_work_logsCreateOrConnectWithoutUsersInput | Prisma.user_work_logsCreateOrConnectWithoutUsersInput[]
+  createMany?: Prisma.user_work_logsCreateManyUsersInputEnvelope
+  connect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+}
+
+export type user_work_logsUncheckedCreateNestedManyWithoutUsersInput = {
+  create?: Prisma.XOR<Prisma.user_work_logsCreateWithoutUsersInput, Prisma.user_work_logsUncheckedCreateWithoutUsersInput> | Prisma.user_work_logsCreateWithoutUsersInput[] | Prisma.user_work_logsUncheckedCreateWithoutUsersInput[]
+  connectOrCreate?: Prisma.user_work_logsCreateOrConnectWithoutUsersInput | Prisma.user_work_logsCreateOrConnectWithoutUsersInput[]
+  createMany?: Prisma.user_work_logsCreateManyUsersInputEnvelope
+  connect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+}
+
+export type user_work_logsUpdateManyWithoutUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.user_work_logsCreateWithoutUsersInput, Prisma.user_work_logsUncheckedCreateWithoutUsersInput> | Prisma.user_work_logsCreateWithoutUsersInput[] | Prisma.user_work_logsUncheckedCreateWithoutUsersInput[]
+  connectOrCreate?: Prisma.user_work_logsCreateOrConnectWithoutUsersInput | Prisma.user_work_logsCreateOrConnectWithoutUsersInput[]
+  upsert?: Prisma.user_work_logsUpsertWithWhereUniqueWithoutUsersInput | Prisma.user_work_logsUpsertWithWhereUniqueWithoutUsersInput[]
+  createMany?: Prisma.user_work_logsCreateManyUsersInputEnvelope
+  set?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+  disconnect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+  delete?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+  connect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+  update?: Prisma.user_work_logsUpdateWithWhereUniqueWithoutUsersInput | Prisma.user_work_logsUpdateWithWhereUniqueWithoutUsersInput[]
+  updateMany?: Prisma.user_work_logsUpdateManyWithWhereWithoutUsersInput | Prisma.user_work_logsUpdateManyWithWhereWithoutUsersInput[]
+  deleteMany?: Prisma.user_work_logsScalarWhereInput | Prisma.user_work_logsScalarWhereInput[]
+}
+
+export type user_work_logsUncheckedUpdateManyWithoutUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.user_work_logsCreateWithoutUsersInput, Prisma.user_work_logsUncheckedCreateWithoutUsersInput> | Prisma.user_work_logsCreateWithoutUsersInput[] | Prisma.user_work_logsUncheckedCreateWithoutUsersInput[]
+  connectOrCreate?: Prisma.user_work_logsCreateOrConnectWithoutUsersInput | Prisma.user_work_logsCreateOrConnectWithoutUsersInput[]
+  upsert?: Prisma.user_work_logsUpsertWithWhereUniqueWithoutUsersInput | Prisma.user_work_logsUpsertWithWhereUniqueWithoutUsersInput[]
+  createMany?: Prisma.user_work_logsCreateManyUsersInputEnvelope
+  set?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+  disconnect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+  delete?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+  connect?: Prisma.user_work_logsWhereUniqueInput | Prisma.user_work_logsWhereUniqueInput[]
+  update?: Prisma.user_work_logsUpdateWithWhereUniqueWithoutUsersInput | Prisma.user_work_logsUpdateWithWhereUniqueWithoutUsersInput[]
+  updateMany?: Prisma.user_work_logsUpdateManyWithWhereWithoutUsersInput | Prisma.user_work_logsUpdateManyWithWhereWithoutUsersInput[]
+  deleteMany?: Prisma.user_work_logsScalarWhereInput | Prisma.user_work_logsScalarWhereInput[]
+}
+
 export type user_work_logsCreateWithoutLog_languagesInput = {
   status?: $Enums.log_status
   read_at?: Date | string | null
   created_at?: Date | string
   review?: string | null
   log_moods?: Prisma.log_moodsCreateNestedManyWithoutUser_work_logsInput
-  users: Prisma.usersCreateNestedOneWithoutUser_work_logsInput
+  users: Prisma.UserCreateNestedOneWithoutUser_work_logsInput
   works: Prisma.worksCreateNestedOneWithoutUser_work_logsInput
 }
 
 export type user_work_logsUncheckedCreateWithoutLog_languagesInput = {
   id?: number
-  user_id: number
   work_id: number
   status?: $Enums.log_status
   read_at?: Date | string | null
   created_at?: Date | string
   review?: string | null
+  user_id: string
   log_moods?: Prisma.log_moodsUncheckedCreateNestedManyWithoutUser_work_logsInput
 }
 
@@ -604,19 +598,137 @@ export type user_work_logsUpdateWithoutLog_languagesInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   log_moods?: Prisma.log_moodsUpdateManyWithoutUser_work_logsNestedInput
-  users?: Prisma.usersUpdateOneRequiredWithoutUser_work_logsNestedInput
+  users?: Prisma.UserUpdateOneRequiredWithoutUser_work_logsNestedInput
   works?: Prisma.worksUpdateOneRequiredWithoutUser_work_logsNestedInput
 }
 
 export type user_work_logsUncheckedUpdateWithoutLog_languagesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   work_id?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
   read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
   log_moods?: Prisma.log_moodsUncheckedUpdateManyWithoutUser_work_logsNestedInput
+}
+
+export type user_work_logsCreateWithoutWorksInput = {
+  status?: $Enums.log_status
+  read_at?: Date | string | null
+  created_at?: Date | string
+  review?: string | null
+  log_languages?: Prisma.log_languagesCreateNestedManyWithoutUser_work_logsInput
+  log_moods?: Prisma.log_moodsCreateNestedManyWithoutUser_work_logsInput
+  users: Prisma.UserCreateNestedOneWithoutUser_work_logsInput
+}
+
+export type user_work_logsUncheckedCreateWithoutWorksInput = {
+  id?: number
+  status?: $Enums.log_status
+  read_at?: Date | string | null
+  created_at?: Date | string
+  review?: string | null
+  user_id: string
+  log_languages?: Prisma.log_languagesUncheckedCreateNestedManyWithoutUser_work_logsInput
+  log_moods?: Prisma.log_moodsUncheckedCreateNestedManyWithoutUser_work_logsInput
+}
+
+export type user_work_logsCreateOrConnectWithoutWorksInput = {
+  where: Prisma.user_work_logsWhereUniqueInput
+  create: Prisma.XOR<Prisma.user_work_logsCreateWithoutWorksInput, Prisma.user_work_logsUncheckedCreateWithoutWorksInput>
+}
+
+export type user_work_logsCreateManyWorksInputEnvelope = {
+  data: Prisma.user_work_logsCreateManyWorksInput | Prisma.user_work_logsCreateManyWorksInput[]
+  skipDuplicates?: boolean
+}
+
+export type user_work_logsUpsertWithWhereUniqueWithoutWorksInput = {
+  where: Prisma.user_work_logsWhereUniqueInput
+  update: Prisma.XOR<Prisma.user_work_logsUpdateWithoutWorksInput, Prisma.user_work_logsUncheckedUpdateWithoutWorksInput>
+  create: Prisma.XOR<Prisma.user_work_logsCreateWithoutWorksInput, Prisma.user_work_logsUncheckedCreateWithoutWorksInput>
+}
+
+export type user_work_logsUpdateWithWhereUniqueWithoutWorksInput = {
+  where: Prisma.user_work_logsWhereUniqueInput
+  data: Prisma.XOR<Prisma.user_work_logsUpdateWithoutWorksInput, Prisma.user_work_logsUncheckedUpdateWithoutWorksInput>
+}
+
+export type user_work_logsUpdateManyWithWhereWithoutWorksInput = {
+  where: Prisma.user_work_logsScalarWhereInput
+  data: Prisma.XOR<Prisma.user_work_logsUpdateManyMutationInput, Prisma.user_work_logsUncheckedUpdateManyWithoutWorksInput>
+}
+
+export type user_work_logsScalarWhereInput = {
+  AND?: Prisma.user_work_logsScalarWhereInput | Prisma.user_work_logsScalarWhereInput[]
+  OR?: Prisma.user_work_logsScalarWhereInput[]
+  NOT?: Prisma.user_work_logsScalarWhereInput | Prisma.user_work_logsScalarWhereInput[]
+  id?: Prisma.IntFilter<"user_work_logs"> | number
+  work_id?: Prisma.IntFilter<"user_work_logs"> | number
+  status?: Prisma.Enumlog_statusFilter<"user_work_logs"> | $Enums.log_status
+  read_at?: Prisma.DateTimeNullableFilter<"user_work_logs"> | Date | string | null
+  created_at?: Prisma.DateTimeFilter<"user_work_logs"> | Date | string
+  review?: Prisma.StringNullableFilter<"user_work_logs"> | string | null
+  user_id?: Prisma.StringFilter<"user_work_logs"> | string
+}
+
+export type user_work_logsCreateWithoutLog_moodsInput = {
+  status?: $Enums.log_status
+  read_at?: Date | string | null
+  created_at?: Date | string
+  review?: string | null
+  log_languages?: Prisma.log_languagesCreateNestedManyWithoutUser_work_logsInput
+  users: Prisma.UserCreateNestedOneWithoutUser_work_logsInput
+  works: Prisma.worksCreateNestedOneWithoutUser_work_logsInput
+}
+
+export type user_work_logsUncheckedCreateWithoutLog_moodsInput = {
+  id?: number
+  work_id: number
+  status?: $Enums.log_status
+  read_at?: Date | string | null
+  created_at?: Date | string
+  review?: string | null
+  user_id: string
+  log_languages?: Prisma.log_languagesUncheckedCreateNestedManyWithoutUser_work_logsInput
+}
+
+export type user_work_logsCreateOrConnectWithoutLog_moodsInput = {
+  where: Prisma.user_work_logsWhereUniqueInput
+  create: Prisma.XOR<Prisma.user_work_logsCreateWithoutLog_moodsInput, Prisma.user_work_logsUncheckedCreateWithoutLog_moodsInput>
+}
+
+export type user_work_logsUpsertWithoutLog_moodsInput = {
+  update: Prisma.XOR<Prisma.user_work_logsUpdateWithoutLog_moodsInput, Prisma.user_work_logsUncheckedUpdateWithoutLog_moodsInput>
+  create: Prisma.XOR<Prisma.user_work_logsCreateWithoutLog_moodsInput, Prisma.user_work_logsUncheckedCreateWithoutLog_moodsInput>
+  where?: Prisma.user_work_logsWhereInput
+}
+
+export type user_work_logsUpdateToOneWithWhereWithoutLog_moodsInput = {
+  where?: Prisma.user_work_logsWhereInput
+  data: Prisma.XOR<Prisma.user_work_logsUpdateWithoutLog_moodsInput, Prisma.user_work_logsUncheckedUpdateWithoutLog_moodsInput>
+}
+
+export type user_work_logsUpdateWithoutLog_moodsInput = {
+  status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
+  read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  log_languages?: Prisma.log_languagesUpdateManyWithoutUser_work_logsNestedInput
+  users?: Prisma.UserUpdateOneRequiredWithoutUser_work_logsNestedInput
+  works?: Prisma.worksUpdateOneRequiredWithoutUser_work_logsNestedInput
+}
+
+export type user_work_logsUncheckedUpdateWithoutLog_moodsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  work_id?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
+  read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  log_languages?: Prisma.log_languagesUncheckedUpdateManyWithoutUser_work_logsNestedInput
 }
 
 export type user_work_logsCreateWithoutUsersInput = {
@@ -666,122 +778,43 @@ export type user_work_logsUpdateManyWithWhereWithoutUsersInput = {
   data: Prisma.XOR<Prisma.user_work_logsUpdateManyMutationInput, Prisma.user_work_logsUncheckedUpdateManyWithoutUsersInput>
 }
 
-export type user_work_logsScalarWhereInput = {
-  AND?: Prisma.user_work_logsScalarWhereInput | Prisma.user_work_logsScalarWhereInput[]
-  OR?: Prisma.user_work_logsScalarWhereInput[]
-  NOT?: Prisma.user_work_logsScalarWhereInput | Prisma.user_work_logsScalarWhereInput[]
-  id?: Prisma.IntFilter<"user_work_logs"> | number
-  user_id?: Prisma.IntFilter<"user_work_logs"> | number
-  work_id?: Prisma.IntFilter<"user_work_logs"> | number
-  status?: Prisma.Enumlog_statusFilter<"user_work_logs"> | $Enums.log_status
-  read_at?: Prisma.DateTimeNullableFilter<"user_work_logs"> | Date | string | null
-  created_at?: Prisma.DateTimeFilter<"user_work_logs"> | Date | string
-  review?: Prisma.StringNullableFilter<"user_work_logs"> | string | null
-}
-
-export type user_work_logsCreateWithoutWorksInput = {
-  status?: $Enums.log_status
-  read_at?: Date | string | null
-  created_at?: Date | string
-  review?: string | null
-  log_languages?: Prisma.log_languagesCreateNestedManyWithoutUser_work_logsInput
-  log_moods?: Prisma.log_moodsCreateNestedManyWithoutUser_work_logsInput
-  users: Prisma.usersCreateNestedOneWithoutUser_work_logsInput
-}
-
-export type user_work_logsUncheckedCreateWithoutWorksInput = {
+export type user_work_logsCreateManyWorksInput = {
   id?: number
-  user_id: number
   status?: $Enums.log_status
   read_at?: Date | string | null
   created_at?: Date | string
   review?: string | null
-  log_languages?: Prisma.log_languagesUncheckedCreateNestedManyWithoutUser_work_logsInput
-  log_moods?: Prisma.log_moodsUncheckedCreateNestedManyWithoutUser_work_logsInput
+  user_id: string
 }
 
-export type user_work_logsCreateOrConnectWithoutWorksInput = {
-  where: Prisma.user_work_logsWhereUniqueInput
-  create: Prisma.XOR<Prisma.user_work_logsCreateWithoutWorksInput, Prisma.user_work_logsUncheckedCreateWithoutWorksInput>
-}
-
-export type user_work_logsCreateManyWorksInputEnvelope = {
-  data: Prisma.user_work_logsCreateManyWorksInput | Prisma.user_work_logsCreateManyWorksInput[]
-  skipDuplicates?: boolean
-}
-
-export type user_work_logsUpsertWithWhereUniqueWithoutWorksInput = {
-  where: Prisma.user_work_logsWhereUniqueInput
-  update: Prisma.XOR<Prisma.user_work_logsUpdateWithoutWorksInput, Prisma.user_work_logsUncheckedUpdateWithoutWorksInput>
-  create: Prisma.XOR<Prisma.user_work_logsCreateWithoutWorksInput, Prisma.user_work_logsUncheckedCreateWithoutWorksInput>
-}
-
-export type user_work_logsUpdateWithWhereUniqueWithoutWorksInput = {
-  where: Prisma.user_work_logsWhereUniqueInput
-  data: Prisma.XOR<Prisma.user_work_logsUpdateWithoutWorksInput, Prisma.user_work_logsUncheckedUpdateWithoutWorksInput>
-}
-
-export type user_work_logsUpdateManyWithWhereWithoutWorksInput = {
-  where: Prisma.user_work_logsScalarWhereInput
-  data: Prisma.XOR<Prisma.user_work_logsUpdateManyMutationInput, Prisma.user_work_logsUncheckedUpdateManyWithoutWorksInput>
-}
-
-export type user_work_logsCreateWithoutLog_moodsInput = {
-  status?: $Enums.log_status
-  read_at?: Date | string | null
-  created_at?: Date | string
-  review?: string | null
-  log_languages?: Prisma.log_languagesCreateNestedManyWithoutUser_work_logsInput
-  users: Prisma.usersCreateNestedOneWithoutUser_work_logsInput
-  works: Prisma.worksCreateNestedOneWithoutUser_work_logsInput
-}
-
-export type user_work_logsUncheckedCreateWithoutLog_moodsInput = {
-  id?: number
-  user_id: number
-  work_id: number
-  status?: $Enums.log_status
-  read_at?: Date | string | null
-  created_at?: Date | string
-  review?: string | null
-  log_languages?: Prisma.log_languagesUncheckedCreateNestedManyWithoutUser_work_logsInput
-}
-
-export type user_work_logsCreateOrConnectWithoutLog_moodsInput = {
-  where: Prisma.user_work_logsWhereUniqueInput
-  create: Prisma.XOR<Prisma.user_work_logsCreateWithoutLog_moodsInput, Prisma.user_work_logsUncheckedCreateWithoutLog_moodsInput>
-}
-
-export type user_work_logsUpsertWithoutLog_moodsInput = {
-  update: Prisma.XOR<Prisma.user_work_logsUpdateWithoutLog_moodsInput, Prisma.user_work_logsUncheckedUpdateWithoutLog_moodsInput>
-  create: Prisma.XOR<Prisma.user_work_logsCreateWithoutLog_moodsInput, Prisma.user_work_logsUncheckedCreateWithoutLog_moodsInput>
-  where?: Prisma.user_work_logsWhereInput
-}
-
-export type user_work_logsUpdateToOneWithWhereWithoutLog_moodsInput = {
-  where?: Prisma.user_work_logsWhereInput
-  data: Prisma.XOR<Prisma.user_work_logsUpdateWithoutLog_moodsInput, Prisma.user_work_logsUncheckedUpdateWithoutLog_moodsInput>
-}
-
-export type user_work_logsUpdateWithoutLog_moodsInput = {
+export type user_work_logsUpdateWithoutWorksInput = {
   status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
   read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   log_languages?: Prisma.log_languagesUpdateManyWithoutUser_work_logsNestedInput
-  users?: Prisma.usersUpdateOneRequiredWithoutUser_work_logsNestedInput
-  works?: Prisma.worksUpdateOneRequiredWithoutUser_work_logsNestedInput
+  log_moods?: Prisma.log_moodsUpdateManyWithoutUser_work_logsNestedInput
+  users?: Prisma.UserUpdateOneRequiredWithoutUser_work_logsNestedInput
 }
 
-export type user_work_logsUncheckedUpdateWithoutLog_moodsInput = {
+export type user_work_logsUncheckedUpdateWithoutWorksInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
-  work_id?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
   read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
   log_languages?: Prisma.log_languagesUncheckedUpdateManyWithoutUser_work_logsNestedInput
+  log_moods?: Prisma.log_moodsUncheckedUpdateManyWithoutUser_work_logsNestedInput
+}
+
+export type user_work_logsUncheckedUpdateManyWithoutWorksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
+  read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type user_work_logsCreateManyUsersInput = {
@@ -817,45 +850,6 @@ export type user_work_logsUncheckedUpdateWithoutUsersInput = {
 export type user_work_logsUncheckedUpdateManyWithoutUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   work_id?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
-  read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type user_work_logsCreateManyWorksInput = {
-  id?: number
-  user_id: number
-  status?: $Enums.log_status
-  read_at?: Date | string | null
-  created_at?: Date | string
-  review?: string | null
-}
-
-export type user_work_logsUpdateWithoutWorksInput = {
-  status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
-  read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  log_languages?: Prisma.log_languagesUpdateManyWithoutUser_work_logsNestedInput
-  log_moods?: Prisma.log_moodsUpdateManyWithoutUser_work_logsNestedInput
-  users?: Prisma.usersUpdateOneRequiredWithoutUser_work_logsNestedInput
-}
-
-export type user_work_logsUncheckedUpdateWithoutWorksInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
-  read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  review?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  log_languages?: Prisma.log_languagesUncheckedUpdateManyWithoutUser_work_logsNestedInput
-  log_moods?: Prisma.log_moodsUncheckedUpdateManyWithoutUser_work_logsNestedInput
-}
-
-export type user_work_logsUncheckedUpdateManyWithoutWorksInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  user_id?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumlog_statusFieldUpdateOperationsInput | $Enums.log_status
   read_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -904,67 +898,67 @@ export type User_work_logsCountOutputTypeCountLog_moodsArgs<ExtArgs extends runt
 
 export type user_work_logsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  user_id?: boolean
   work_id?: boolean
   status?: boolean
   read_at?: boolean
   created_at?: boolean
   review?: boolean
+  user_id?: boolean
   log_languages?: boolean | Prisma.user_work_logs$log_languagesArgs<ExtArgs>
   log_moods?: boolean | Prisma.user_work_logs$log_moodsArgs<ExtArgs>
-  users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  users?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   works?: boolean | Prisma.worksDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.User_work_logsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user_work_logs"]>
 
 export type user_work_logsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  user_id?: boolean
   work_id?: boolean
   status?: boolean
   read_at?: boolean
   created_at?: boolean
   review?: boolean
-  users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  user_id?: boolean
+  users?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   works?: boolean | Prisma.worksDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user_work_logs"]>
 
 export type user_work_logsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  user_id?: boolean
   work_id?: boolean
   status?: boolean
   read_at?: boolean
   created_at?: boolean
   review?: boolean
-  users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  user_id?: boolean
+  users?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   works?: boolean | Prisma.worksDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user_work_logs"]>
 
 export type user_work_logsSelectScalar = {
   id?: boolean
-  user_id?: boolean
   work_id?: boolean
   status?: boolean
   read_at?: boolean
   created_at?: boolean
   review?: boolean
+  user_id?: boolean
 }
 
-export type user_work_logsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "work_id" | "status" | "read_at" | "created_at" | "review", ExtArgs["result"]["user_work_logs"]>
+export type user_work_logsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "work_id" | "status" | "read_at" | "created_at" | "review" | "user_id", ExtArgs["result"]["user_work_logs"]>
 export type user_work_logsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   log_languages?: boolean | Prisma.user_work_logs$log_languagesArgs<ExtArgs>
   log_moods?: boolean | Prisma.user_work_logs$log_moodsArgs<ExtArgs>
-  users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  users?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   works?: boolean | Prisma.worksDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.User_work_logsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type user_work_logsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  users?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   works?: boolean | Prisma.worksDefaultArgs<ExtArgs>
 }
 export type user_work_logsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
+  users?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   works?: boolean | Prisma.worksDefaultArgs<ExtArgs>
 }
 
@@ -973,17 +967,17 @@ export type $user_work_logsPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     log_languages: Prisma.$log_languagesPayload<ExtArgs>[]
     log_moods: Prisma.$log_moodsPayload<ExtArgs>[]
-    users: Prisma.$usersPayload<ExtArgs>
+    users: Prisma.$UserPayload<ExtArgs>
     works: Prisma.$worksPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    user_id: number
     work_id: number
     status: $Enums.log_status
     read_at: Date | null
     created_at: Date
     review: string | null
+    user_id: string
   }, ExtArgs["result"]["user_work_logs"]>
   composites: {}
 }
@@ -1380,7 +1374,7 @@ export interface Prisma__user_work_logsClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   log_languages<T extends Prisma.user_work_logs$log_languagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user_work_logs$log_languagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$log_languagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   log_moods<T extends Prisma.user_work_logs$log_moodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user_work_logs$log_moodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$log_moodsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  users<T extends Prisma.usersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usersDefaultArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  users<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   works<T extends Prisma.worksDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.worksDefaultArgs<ExtArgs>>): Prisma.Prisma__worksClient<runtime.Types.Result.GetResult<Prisma.$worksPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1412,12 +1406,12 @@ export interface Prisma__user_work_logsClient<T, Null = never, ExtArgs extends r
  */
 export interface user_work_logsFieldRefs {
   readonly id: Prisma.FieldRef<"user_work_logs", 'Int'>
-  readonly user_id: Prisma.FieldRef<"user_work_logs", 'Int'>
   readonly work_id: Prisma.FieldRef<"user_work_logs", 'Int'>
   readonly status: Prisma.FieldRef<"user_work_logs", 'log_status'>
   readonly read_at: Prisma.FieldRef<"user_work_logs", 'DateTime'>
   readonly created_at: Prisma.FieldRef<"user_work_logs", 'DateTime'>
   readonly review: Prisma.FieldRef<"user_work_logs", 'String'>
+  readonly user_id: Prisma.FieldRef<"user_work_logs", 'String'>
 }
     
 

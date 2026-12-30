@@ -404,7 +404,6 @@ export const ModelName = {
   moods: 'moods',
   sources: 'sources',
   user_work_logs: 'user_work_logs',
-  users: 'users',
   work_genres: 'work_genres',
   work_sources: 'work_sources',
   works: 'works',
@@ -428,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "authors" | "genres" | "languages" | "log_languages" | "moods" | "sources" | "user_work_logs" | "users" | "work_genres" | "work_sources" | "works" | "log_moods" | "user" | "session" | "account" | "verification"
+    modelProps: "authors" | "genres" | "languages" | "log_languages" | "moods" | "sources" | "user_work_logs" | "work_genres" | "work_sources" | "works" | "log_moods" | "user" | "session" | "account" | "verification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -947,80 +946,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.user_work_logsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.User_work_logsCountAggregateOutputType> | number
-        }
-      }
-    }
-    users: {
-      payload: Prisma.$usersPayload<ExtArgs>
-      fields: Prisma.usersFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.usersFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.usersFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload>
-        }
-        findFirst: {
-          args: Prisma.usersFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.usersFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload>
-        }
-        findMany: {
-          args: Prisma.usersFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload>[]
-        }
-        create: {
-          args: Prisma.usersCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload>
-        }
-        createMany: {
-          args: Prisma.usersCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.usersCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload>[]
-        }
-        delete: {
-          args: Prisma.usersDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload>
-        }
-        update: {
-          args: Prisma.usersUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload>
-        }
-        deleteMany: {
-          args: Prisma.usersDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.usersUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.usersUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload>[]
-        }
-        upsert: {
-          args: Prisma.usersUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$usersPayload>
-        }
-        aggregate: {
-          args: Prisma.UsersAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateUsers>
-        }
-        groupBy: {
-          args: Prisma.usersGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UsersGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.usersCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.UsersCountAggregateOutputType> | number
         }
       }
     }
@@ -1702,8 +1627,8 @@ export const SourcesScalarFieldEnum = {
   name: 'name',
   source_type: 'source_type',
   cover_url: 'cover_url',
-  created_by: 'created_by',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  created_by: 'created_by'
 } as const
 
 export type SourcesScalarFieldEnum = (typeof SourcesScalarFieldEnum)[keyof typeof SourcesScalarFieldEnum]
@@ -1711,25 +1636,15 @@ export type SourcesScalarFieldEnum = (typeof SourcesScalarFieldEnum)[keyof typeo
 
 export const User_work_logsScalarFieldEnum = {
   id: 'id',
-  user_id: 'user_id',
   work_id: 'work_id',
   status: 'status',
   read_at: 'read_at',
   created_at: 'created_at',
-  review: 'review'
+  review: 'review',
+  user_id: 'user_id'
 } as const
 
 export type User_work_logsScalarFieldEnum = (typeof User_work_logsScalarFieldEnum)[keyof typeof User_work_logsScalarFieldEnum]
-
-
-export const UsersScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  email: 'email',
-  created_at: 'created_at'
-} as const
-
-export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
 
 
 export const Work_genresScalarFieldEnum = {
@@ -1756,9 +1671,9 @@ export const WorksScalarFieldEnum = {
   original_language_id: 'original_language_id',
   synopsis: 'synopsis',
   word_count: 'word_count',
-  created_by: 'created_by',
   created_at: 'created_at',
-  cover_url: 'cover_url'
+  cover_url: 'cover_url',
+  created_by: 'created_by'
 } as const
 
 export type WorksScalarFieldEnum = (typeof WorksScalarFieldEnum)[keyof typeof WorksScalarFieldEnum]
@@ -2122,7 +2037,6 @@ export type GlobalOmitConfig = {
   moods?: Prisma.moodsOmit
   sources?: Prisma.sourcesOmit
   user_work_logs?: Prisma.user_work_logsOmit
-  users?: Prisma.usersOmit
   work_genres?: Prisma.work_genresOmit
   work_sources?: Prisma.work_sourcesOmit
   works?: Prisma.worksOmit

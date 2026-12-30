@@ -75,11 +75,6 @@ export type sources = Prisma.sourcesModel
  */
 export type user_work_logs = Prisma.user_work_logsModel
 /**
- * Model users
- * 
- */
-export type users = Prisma.usersModel
-/**
  * Model work_genres
  * 
  */

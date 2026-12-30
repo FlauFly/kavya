@@ -198,8 +198,11 @@ export type UserWhereInput = {
   image?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
+  sources?: Prisma.SourcesListRelationFilter
+  user_work_logs?: Prisma.User_work_logsListRelationFilter
+  works?: Prisma.WorksListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -210,8 +213,11 @@ export type UserOrderByWithRelationInput = {
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  sessions?: Prisma.SessionOrderByRelationAggregateInput
   accounts?: Prisma.AccountOrderByRelationAggregateInput
+  sessions?: Prisma.SessionOrderByRelationAggregateInput
+  sources?: Prisma.sourcesOrderByRelationAggregateInput
+  user_work_logs?: Prisma.user_work_logsOrderByRelationAggregateInput
+  works?: Prisma.worksOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -225,8 +231,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   image?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
+  sources?: Prisma.SourcesListRelationFilter
+  user_work_logs?: Prisma.User_work_logsListRelationFilter
+  works?: Prisma.WorksListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -263,8 +272,11 @@ export type UserCreateInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesCreateNestedManyWithoutUsersInput
+  user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksCreateNestedManyWithoutUsersInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -275,8 +287,11 @@ export type UserUncheckedCreateInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesUncheckedCreateNestedManyWithoutUsersInput
+  user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type UserUpdateInput = {
@@ -287,8 +302,11 @@ export type UserUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUpdateManyWithoutUsersNestedInput
+  user_work_logs?: Prisma.user_work_logsUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUpdateManyWithoutUsersNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -299,8 +317,11 @@ export type UserUncheckedUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUncheckedUpdateManyWithoutUsersNestedInput
+  user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -333,6 +354,16 @@ export type UserUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
+}
+
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -363,9 +394,50 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
+export type UserCreateNestedOneWithoutSourcesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSourcesInput, Prisma.UserUncheckedCreateWithoutSourcesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSourcesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutSourcesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSourcesInput, Prisma.UserUncheckedCreateWithoutSourcesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSourcesInput
+  upsert?: Prisma.UserUpsertWithoutSourcesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSourcesInput, Prisma.UserUpdateWithoutSourcesInput>, Prisma.UserUncheckedUpdateWithoutSourcesInput>
+}
+
+export type UserCreateNestedOneWithoutUser_work_logsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUser_work_logsInput, Prisma.UserUncheckedCreateWithoutUser_work_logsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUser_work_logsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUser_work_logsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUser_work_logsInput, Prisma.UserUncheckedCreateWithoutUser_work_logsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUser_work_logsInput
+  upsert?: Prisma.UserUpsertWithoutUser_work_logsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUser_work_logsInput, Prisma.UserUpdateWithoutUser_work_logsInput>, Prisma.UserUncheckedUpdateWithoutUser_work_logsInput>
+}
+
+export type UserCreateNestedOneWithoutWorksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorksInput, Prisma.UserUncheckedCreateWithoutWorksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutWorksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorksInput, Prisma.UserUncheckedCreateWithoutWorksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorksInput
+  upsert?: Prisma.UserUpsertWithoutWorksInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorksInput, Prisma.UserUpdateWithoutWorksInput>, Prisma.UserUncheckedUpdateWithoutWorksInput>
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -400,6 +472,222 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
+export type UserCreateWithoutSourcesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksCreateNestedManyWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutSourcesInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksUncheckedCreateNestedManyWithoutUsersInput
+}
+
+export type UserCreateOrConnectWithoutSourcesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSourcesInput, Prisma.UserUncheckedCreateWithoutSourcesInput>
+}
+
+export type UserUpsertWithoutSourcesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSourcesInput, Prisma.UserUncheckedUpdateWithoutSourcesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSourcesInput, Prisma.UserUncheckedCreateWithoutSourcesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSourcesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSourcesInput, Prisma.UserUncheckedUpdateWithoutSourcesInput>
+}
+
+export type UserUpdateWithoutSourcesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  user_work_logs?: Prisma.user_work_logsUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUpdateManyWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSourcesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUncheckedUpdateManyWithoutUsersNestedInput
+}
+
+export type UserCreateWithoutUser_work_logsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksCreateNestedManyWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutUser_work_logsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesUncheckedCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksUncheckedCreateNestedManyWithoutUsersInput
+}
+
+export type UserCreateOrConnectWithoutUser_work_logsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUser_work_logsInput, Prisma.UserUncheckedCreateWithoutUser_work_logsInput>
+}
+
+export type UserUpsertWithoutUser_work_logsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUser_work_logsInput, Prisma.UserUncheckedUpdateWithoutUser_work_logsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUser_work_logsInput, Prisma.UserUncheckedCreateWithoutUser_work_logsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUser_work_logsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUser_work_logsInput, Prisma.UserUncheckedUpdateWithoutUser_work_logsInput>
+}
+
+export type UserUpdateWithoutUser_work_logsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUpdateManyWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUser_work_logsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUncheckedUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUncheckedUpdateManyWithoutUsersNestedInput
+}
+
+export type UserCreateWithoutWorksInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesCreateNestedManyWithoutUsersInput
+  user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutUsersInput
+}
+
+export type UserUncheckedCreateWithoutWorksInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesUncheckedCreateNestedManyWithoutUsersInput
+  user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutUsersInput
+}
+
+export type UserCreateOrConnectWithoutWorksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorksInput, Prisma.UserUncheckedCreateWithoutWorksInput>
+}
+
+export type UserUpsertWithoutWorksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorksInput, Prisma.UserUncheckedUpdateWithoutWorksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorksInput, Prisma.UserUncheckedCreateWithoutWorksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorksInput, Prisma.UserUncheckedUpdateWithoutWorksInput>
+}
+
+export type UserUpdateWithoutWorksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUpdateManyWithoutUsersNestedInput
+  user_work_logs?: Prisma.user_work_logsUpdateManyWithoutUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUncheckedUpdateManyWithoutUsersNestedInput
+  user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutUsersNestedInput
+}
+
 export type UserCreateWithoutSessionsInput = {
   id: string
   name: string
@@ -409,6 +697,9 @@ export type UserCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesCreateNestedManyWithoutUsersInput
+  user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksCreateNestedManyWithoutUsersInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -420,6 +711,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesUncheckedCreateNestedManyWithoutUsersInput
+  user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -447,6 +741,9 @@ export type UserUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUpdateManyWithoutUsersNestedInput
+  user_work_logs?: Prisma.user_work_logsUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUpdateManyWithoutUsersNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -458,6 +755,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUncheckedUpdateManyWithoutUsersNestedInput
+  user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -469,6 +769,9 @@ export type UserCreateWithoutAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesCreateNestedManyWithoutUsersInput
+  user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksCreateNestedManyWithoutUsersInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -480,6 +783,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  sources?: Prisma.sourcesUncheckedCreateNestedManyWithoutUsersInput
+  user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutUsersInput
+  works?: Prisma.worksUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -507,6 +813,9 @@ export type UserUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUpdateManyWithoutUsersNestedInput
+  user_work_logs?: Prisma.user_work_logsUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUpdateManyWithoutUsersNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -518,6 +827,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  sources?: Prisma.sourcesUncheckedUpdateManyWithoutUsersNestedInput
+  user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutUsersNestedInput
+  works?: Prisma.worksUncheckedUpdateManyWithoutUsersNestedInput
 }
 
 
@@ -526,13 +838,19 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
  */
 
 export type UserCountOutputType = {
-  sessions: number
   accounts: number
+  sessions: number
+  sources: number
+  user_work_logs: number
+  works: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
+  sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  sources?: boolean | UserCountOutputTypeCountSourcesArgs
+  user_work_logs?: boolean | UserCountOutputTypeCountUser_work_logsArgs
+  works?: boolean | UserCountOutputTypeCountWorksArgs
 }
 
 /**
@@ -548,6 +866,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SessionWhereInput
 }
@@ -555,8 +880,22 @@ export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.E
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountAccountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.AccountWhereInput
+export type UserCountOutputTypeCountSourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.sourcesWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUser_work_logsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.user_work_logsWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.worksWhereInput
 }
 
 
@@ -568,8 +907,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   image?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  sources?: boolean | Prisma.User$sourcesArgs<ExtArgs>
+  user_work_logs?: boolean | Prisma.User$user_work_logsArgs<ExtArgs>
+  works?: boolean | Prisma.User$worksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -605,8 +947,11 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "emailVerified" | "image" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  sources?: boolean | Prisma.User$sourcesArgs<ExtArgs>
+  user_work_logs?: boolean | Prisma.User$user_work_logsArgs<ExtArgs>
+  works?: boolean | Prisma.User$worksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -615,8 +960,11 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
-    sessions: Prisma.$SessionPayload<ExtArgs>[]
     accounts: Prisma.$AccountPayload<ExtArgs>[]
+    sessions: Prisma.$SessionPayload<ExtArgs>[]
+    sources: Prisma.$sourcesPayload<ExtArgs>[]
+    user_work_logs: Prisma.$user_work_logsPayload<ExtArgs>[]
+    works: Prisma.$worksPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1020,8 +1368,11 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sources<T extends Prisma.User$sourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$sourcesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user_work_logs<T extends Prisma.User$user_work_logsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$user_work_logsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_work_logsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  works<T extends Prisma.User$worksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$worksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$worksPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1451,6 +1802,30 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * User.accounts
+ */
+export type User$accountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Account
+   */
+  select?: Prisma.AccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Account
+   */
+  omit?: Prisma.AccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountInclude<ExtArgs> | null
+  where?: Prisma.AccountWhereInput
+  orderBy?: Prisma.AccountOrderByWithRelationInput | Prisma.AccountOrderByWithRelationInput[]
+  cursor?: Prisma.AccountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountScalarFieldEnum | Prisma.AccountScalarFieldEnum[]
+}
+
+/**
  * User.sessions
  */
 export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1475,27 +1850,75 @@ export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * User.accounts
+ * User.sources
  */
-export type User$accountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$sourcesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Account
+   * Select specific fields to fetch from the sources
    */
-  select?: Prisma.AccountSelect<ExtArgs> | null
+  select?: Prisma.sourcesSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Account
+   * Omit specific fields from the sources
    */
-  omit?: Prisma.AccountOmit<ExtArgs> | null
+  omit?: Prisma.sourcesOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AccountInclude<ExtArgs> | null
-  where?: Prisma.AccountWhereInput
-  orderBy?: Prisma.AccountOrderByWithRelationInput | Prisma.AccountOrderByWithRelationInput[]
-  cursor?: Prisma.AccountWhereUniqueInput
+  include?: Prisma.sourcesInclude<ExtArgs> | null
+  where?: Prisma.sourcesWhereInput
+  orderBy?: Prisma.sourcesOrderByWithRelationInput | Prisma.sourcesOrderByWithRelationInput[]
+  cursor?: Prisma.sourcesWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.AccountScalarFieldEnum | Prisma.AccountScalarFieldEnum[]
+  distinct?: Prisma.SourcesScalarFieldEnum | Prisma.SourcesScalarFieldEnum[]
+}
+
+/**
+ * User.user_work_logs
+ */
+export type User$user_work_logsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the user_work_logs
+   */
+  select?: Prisma.user_work_logsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the user_work_logs
+   */
+  omit?: Prisma.user_work_logsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.user_work_logsInclude<ExtArgs> | null
+  where?: Prisma.user_work_logsWhereInput
+  orderBy?: Prisma.user_work_logsOrderByWithRelationInput | Prisma.user_work_logsOrderByWithRelationInput[]
+  cursor?: Prisma.user_work_logsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.User_work_logsScalarFieldEnum | Prisma.User_work_logsScalarFieldEnum[]
+}
+
+/**
+ * User.works
+ */
+export type User$worksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the works
+   */
+  select?: Prisma.worksSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the works
+   */
+  omit?: Prisma.worksOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.worksInclude<ExtArgs> | null
+  where?: Prisma.worksWhereInput
+  orderBy?: Prisma.worksOrderByWithRelationInput | Prisma.worksOrderByWithRelationInput[]
+  cursor?: Prisma.worksWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorksScalarFieldEnum | Prisma.WorksScalarFieldEnum[]
 }
 
 /**

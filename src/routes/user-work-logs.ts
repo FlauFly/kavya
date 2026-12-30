@@ -8,11 +8,12 @@ import z from "zod";
 import { CURRENT_USER_ID } from "../current-user";
 import { error } from "node:console";
 import { Prisma } from "../generated/prisma/client";
+import { requireUser } from "../middleware/auth";
 
 const router = Router();
 
 // GET /user-work-logs?work_id=
-router.get("/", async (req, res, next) => {
+router.get("/", requireUser, async (req, res, next) => {
   try {
     const workIdParam =
       typeof req.query.work_id === "string" ? req.query.work_id : "";
@@ -27,7 +28,7 @@ router.get("/", async (req, res, next) => {
     }
 
     const log = await prisma.user_work_logs.findUnique({
-      where: { user_id_work_id: { user_id: CURRENT_USER_ID, work_id: workId } },
+      where: { user_id_work_id: { user_id: req.user!.id, work_id: workId } },
     });
 
     if (!log) {
@@ -58,7 +59,7 @@ router.get("/", async (req, res, next) => {
 });
 
 // POST /user-work-logs
-router.post("/", async (req, res, next) => {
+router.post("/", requireUser, async (req, res, next) => {
   const parsed = createUserWorkLogSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: z.flattenError(parsed.error) });
@@ -69,7 +70,7 @@ router.post("/", async (req, res, next) => {
   try {
     const log = await prisma.$transaction(async (tx) => {
       const created = await tx.user_work_logs.create({
-        data: { ...logData, user_id: CURRENT_USER_ID },
+        data: { ...logData, user_id: req.user!.id },
       });
 
       if (mood_ids.length > 0) {
@@ -105,7 +106,7 @@ router.post("/", async (req, res, next) => {
 });
 
 // PATCH /user-work-logs/:id
-router.patch("/:id", async (req, res, next) => {
+router.patch("/:id", requireUser, async (req, res, next) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id <= 0) {
     return res.status(400).json({ error: { message: "Invalid id" } });
@@ -121,7 +122,7 @@ router.patch("/:id", async (req, res, next) => {
   try {
     const updated = await prisma.$transaction(async (tx) => {
       const existing = await tx.user_work_logs.findUnique({ where: { id } });
-      if (!existing || existing.user_id !== CURRENT_USER_ID) {
+      if (!existing || existing.user_id !== req.user!.id) {
         return null;
       }
 
@@ -165,7 +166,7 @@ router.patch("/:id", async (req, res, next) => {
 });
 
 // DELETE /user-work-logs/:id
-router.delete("/:id", async (req, res, next) => {
+router.delete("/:id", requireUser, async (req, res, next) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id <= 0) {
     return res.status(400).json({ error: { message: "Invalid id " } });
@@ -173,7 +174,7 @@ router.delete("/:id", async (req, res, next) => {
 
   try {
     const existing = await prisma.user_work_logs.findUnique({ where: { id } });
-    if (!existing || existing.user_id !== CURRENT_USER_ID) {
+    if (!existing || existing.user_id !== req.user!.id) {
       return res.status(404).json({ error: { message: "Log not found" } });
     }
 

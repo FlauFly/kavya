@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -49,36 +48,26 @@ model sources {
   name         String
   source_type  source_type    @default(other)
   cover_url    String?
-  created_by   Int?
   created_at   DateTime       @default(now()) @db.Timestamptz(6)
-  users        users?         @relation(fields: [created_by], references: [id], onUpdate: NoAction)
+  created_by   String?
+  users        User?          @relation(fields: [created_by], references: [id], onUpdate: NoAction)
   work_sources work_sources[]
 }
 
 model user_work_logs {
   id            Int             @id @default(autoincrement())
-  user_id       Int
   work_id       Int
   status        log_status      @default(want_to_read)
   read_at       DateTime?       @db.Date
   created_at    DateTime        @default(now()) @db.Timestamptz(6)
   review        String?         @db.VarChar(1000)
+  user_id       String
   log_languages log_languages[]
   log_moods     log_moods[]
-  users         users           @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users         User            @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   works         works           @relation(fields: [work_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@unique([user_id, work_id])
-}
-
-model users {
-  id             Int              @id @default(autoincrement())
-  name           String           @unique
-  email          String           @unique
-  created_at     DateTime         @default(now()) @db.Timestamptz(6)
-  sources        sources[]
-  user_work_logs user_work_logs[]
-  works          works[]
 }
 
 model work_genres {
@@ -107,14 +96,14 @@ model works {
   original_language_id Int?
   synopsis             String?
   word_count           Int?
-  created_by           Int?
   created_at           DateTime         @default(now()) @db.Timestamptz(6)
   cover_url            String?
+  created_by           String?
   user_work_logs       user_work_logs[]
   work_genres          work_genres[]
   work_sources         work_sources[]
   authors              authors          @relation(fields: [author], references: [id], onUpdate: NoAction)
-  users                users?           @relation(fields: [created_by], references: [id], onUpdate: NoAction)
+  users                User?            @relation(fields: [created_by], references: [id], onUpdate: NoAction)
   languages            languages?       @relation(fields: [original_language_id], references: [id], onUpdate: NoAction)
 }
 
@@ -125,6 +114,70 @@ model log_moods {
   moods          moods          @relation(fields: [mood_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@id([log_id, mood_id])
+}
+
+model User {
+  id             String           @id
+  name           String
+  email          String           @unique
+  emailVerified  Boolean          @default(false)
+  image          String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  accounts       Account[]
+  sessions       Session[]
+  sources        sources[]
+  user_work_logs user_work_logs[]
+  works          works[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
 }
 
 enum log_status {
@@ -142,67 +195,4 @@ enum source_type {
 enum work_form {
   short_story
   poetry
-}
-
-model User {
-  id            String    @id
-  name          String
-  email         String
-  emailVerified Boolean   @default(false)
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  sessions      Session[]
-  accounts      Account[]
-
-  @@unique([email])
-  @@map("user")
-}
-
-model Session {
-  id        String   @id
-  expiresAt DateTime
-  token     String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  ipAddress String?
-  userAgent String?
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([token])
-  @@index([userId])
-  @@map("session")
-}
-
-model Account {
-  id                    String    @id
-  accountId             String
-  providerId            String
-  userId                String
-  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  accessToken           String?
-  refreshToken          String?
-  idToken               String?
-  accessTokenExpiresAt  DateTime?
-  refreshTokenExpiresAt DateTime?
-  scope                 String?
-  password              String?
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
-
-  @@index([userId])
-  @@map("account")
-}
-
-model Verification {
-  id         String   @id
-  identifier String
-  value      String
-  expiresAt  DateTime
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-
-  @@index([identifier])
-  @@map("verification")
 }

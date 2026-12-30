@@ -31,6 +31,12 @@
   margin-right: var(--space-sm);
 }
 
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
 .search {
   min-width: 260px;
   max-width: 360px;
@@ -70,6 +76,12 @@
   .nav {
     flex-wrap: wrap;
     gap: var(--space-md);
+  }
+
+  .headerRight {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
   }
 
   .search {

@@ -28,12 +28,10 @@ export type AggregateSources = {
 
 export type SourcesAvgAggregateOutputType = {
   id: number | null
-  created_by: number | null
 }
 
 export type SourcesSumAggregateOutputType = {
   id: number | null
-  created_by: number | null
 }
 
 export type SourcesMinAggregateOutputType = {
@@ -41,8 +39,8 @@ export type SourcesMinAggregateOutputType = {
   name: string | null
   source_type: $Enums.source_type | null
   cover_url: string | null
-  created_by: number | null
   created_at: Date | null
+  created_by: string | null
 }
 
 export type SourcesMaxAggregateOutputType = {
@@ -50,8 +48,8 @@ export type SourcesMaxAggregateOutputType = {
   name: string | null
   source_type: $Enums.source_type | null
   cover_url: string | null
-  created_by: number | null
   created_at: Date | null
+  created_by: string | null
 }
 
 export type SourcesCountAggregateOutputType = {
@@ -59,20 +57,18 @@ export type SourcesCountAggregateOutputType = {
   name: number
   source_type: number
   cover_url: number
-  created_by: number
   created_at: number
+  created_by: number
   _all: number
 }
 
 
 export type SourcesAvgAggregateInputType = {
   id?: true
-  created_by?: true
 }
 
 export type SourcesSumAggregateInputType = {
   id?: true
-  created_by?: true
 }
 
 export type SourcesMinAggregateInputType = {
@@ -80,8 +76,8 @@ export type SourcesMinAggregateInputType = {
   name?: true
   source_type?: true
   cover_url?: true
-  created_by?: true
   created_at?: true
+  created_by?: true
 }
 
 export type SourcesMaxAggregateInputType = {
@@ -89,8 +85,8 @@ export type SourcesMaxAggregateInputType = {
   name?: true
   source_type?: true
   cover_url?: true
-  created_by?: true
   created_at?: true
+  created_by?: true
 }
 
 export type SourcesCountAggregateInputType = {
@@ -98,8 +94,8 @@ export type SourcesCountAggregateInputType = {
   name?: true
   source_type?: true
   cover_url?: true
-  created_by?: true
   created_at?: true
+  created_by?: true
   _all?: true
 }
 
@@ -194,8 +190,8 @@ export type SourcesGroupByOutputType = {
   name: string
   source_type: $Enums.source_type
   cover_url: string | null
-  created_by: number | null
   created_at: Date
+  created_by: string | null
   _count: SourcesCountAggregateOutputType | null
   _avg: SourcesAvgAggregateOutputType | null
   _sum: SourcesSumAggregateOutputType | null
@@ -226,9 +222,9 @@ export type sourcesWhereInput = {
   name?: Prisma.StringFilter<"sources"> | string
   source_type?: Prisma.Enumsource_typeFilter<"sources"> | $Enums.source_type
   cover_url?: Prisma.StringNullableFilter<"sources"> | string | null
-  created_by?: Prisma.IntNullableFilter<"sources"> | number | null
   created_at?: Prisma.DateTimeFilter<"sources"> | Date | string
-  users?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  created_by?: Prisma.StringNullableFilter<"sources"> | string | null
+  users?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   work_sources?: Prisma.Work_sourcesListRelationFilter
 }
 
@@ -237,9 +233,9 @@ export type sourcesOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   source_type?: Prisma.SortOrder
   cover_url?: Prisma.SortOrderInput | Prisma.SortOrder
-  created_by?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
-  users?: Prisma.usersOrderByWithRelationInput
+  created_by?: Prisma.SortOrderInput | Prisma.SortOrder
+  users?: Prisma.UserOrderByWithRelationInput
   work_sources?: Prisma.work_sourcesOrderByRelationAggregateInput
 }
 
@@ -251,9 +247,9 @@ export type sourcesWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"sources"> | string
   source_type?: Prisma.Enumsource_typeFilter<"sources"> | $Enums.source_type
   cover_url?: Prisma.StringNullableFilter<"sources"> | string | null
-  created_by?: Prisma.IntNullableFilter<"sources"> | number | null
   created_at?: Prisma.DateTimeFilter<"sources"> | Date | string
-  users?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  created_by?: Prisma.StringNullableFilter<"sources"> | string | null
+  users?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   work_sources?: Prisma.Work_sourcesListRelationFilter
 }, "id">
 
@@ -262,8 +258,8 @@ export type sourcesOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   source_type?: Prisma.SortOrder
   cover_url?: Prisma.SortOrderInput | Prisma.SortOrder
-  created_by?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  created_by?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.sourcesCountOrderByAggregateInput
   _avg?: Prisma.sourcesAvgOrderByAggregateInput
   _max?: Prisma.sourcesMaxOrderByAggregateInput
@@ -279,8 +275,8 @@ export type sourcesScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"sources"> | string
   source_type?: Prisma.Enumsource_typeWithAggregatesFilter<"sources"> | $Enums.source_type
   cover_url?: Prisma.StringNullableWithAggregatesFilter<"sources"> | string | null
-  created_by?: Prisma.IntNullableWithAggregatesFilter<"sources"> | number | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"sources"> | Date | string
+  created_by?: Prisma.StringNullableWithAggregatesFilter<"sources"> | string | null
 }
 
 export type sourcesCreateInput = {
@@ -288,7 +284,7 @@ export type sourcesCreateInput = {
   source_type?: $Enums.source_type
   cover_url?: string | null
   created_at?: Date | string
-  users?: Prisma.usersCreateNestedOneWithoutSourcesInput
+  users?: Prisma.UserCreateNestedOneWithoutSourcesInput
   work_sources?: Prisma.work_sourcesCreateNestedManyWithoutSourcesInput
 }
 
@@ -297,8 +293,8 @@ export type sourcesUncheckedCreateInput = {
   name: string
   source_type?: $Enums.source_type
   cover_url?: string | null
-  created_by?: number | null
   created_at?: Date | string
+  created_by?: string | null
   work_sources?: Prisma.work_sourcesUncheckedCreateNestedManyWithoutSourcesInput
 }
 
@@ -307,7 +303,7 @@ export type sourcesUpdateInput = {
   source_type?: Prisma.Enumsource_typeFieldUpdateOperationsInput | $Enums.source_type
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  users?: Prisma.usersUpdateOneWithoutSourcesNestedInput
+  users?: Prisma.UserUpdateOneWithoutSourcesNestedInput
   work_sources?: Prisma.work_sourcesUpdateManyWithoutSourcesNestedInput
 }
 
@@ -316,8 +312,8 @@ export type sourcesUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   source_type?: Prisma.Enumsource_typeFieldUpdateOperationsInput | $Enums.source_type
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_sources?: Prisma.work_sourcesUncheckedUpdateManyWithoutSourcesNestedInput
 }
 
@@ -326,8 +322,8 @@ export type sourcesCreateManyInput = {
   name: string
   source_type?: $Enums.source_type
   cover_url?: string | null
-  created_by?: number | null
   created_at?: Date | string
+  created_by?: string | null
 }
 
 export type sourcesUpdateManyMutationInput = {
@@ -342,8 +338,8 @@ export type sourcesUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   source_type?: Prisma.Enumsource_typeFieldUpdateOperationsInput | $Enums.source_type
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type sourcesCountOrderByAggregateInput = {
@@ -351,13 +347,12 @@ export type sourcesCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   source_type?: Prisma.SortOrder
   cover_url?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  created_by?: Prisma.SortOrder
 }
 
 export type sourcesAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
 }
 
 export type sourcesMaxOrderByAggregateInput = {
@@ -365,8 +360,8 @@ export type sourcesMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   source_type?: Prisma.SortOrder
   cover_url?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  created_by?: Prisma.SortOrder
 }
 
 export type sourcesMinOrderByAggregateInput = {
@@ -374,13 +369,17 @@ export type sourcesMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   source_type?: Prisma.SortOrder
   cover_url?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  created_by?: Prisma.SortOrder
 }
 
 export type sourcesSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
+}
+
+export type SourcesScalarRelationFilter = {
+  is?: Prisma.sourcesWhereInput
+  isNot?: Prisma.sourcesWhereInput
 }
 
 export type SourcesListRelationFilter = {
@@ -393,11 +392,6 @@ export type sourcesOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type SourcesScalarRelationFilter = {
-  is?: Prisma.sourcesWhereInput
-  isNot?: Prisma.sourcesWhereInput
-}
-
 export type Enumsource_typeFieldUpdateOperationsInput = {
   set?: $Enums.source_type
 }
@@ -406,12 +400,18 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type sourcesCreateNestedOneWithoutWork_sourcesInput = {
+  create?: Prisma.XOR<Prisma.sourcesCreateWithoutWork_sourcesInput, Prisma.sourcesUncheckedCreateWithoutWork_sourcesInput>
+  connectOrCreate?: Prisma.sourcesCreateOrConnectWithoutWork_sourcesInput
+  connect?: Prisma.sourcesWhereUniqueInput
+}
+
+export type sourcesUpdateOneRequiredWithoutWork_sourcesNestedInput = {
+  create?: Prisma.XOR<Prisma.sourcesCreateWithoutWork_sourcesInput, Prisma.sourcesUncheckedCreateWithoutWork_sourcesInput>
+  connectOrCreate?: Prisma.sourcesCreateOrConnectWithoutWork_sourcesInput
+  upsert?: Prisma.sourcesUpsertWithoutWork_sourcesInput
+  connect?: Prisma.sourcesWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.sourcesUpdateToOneWithWhereWithoutWork_sourcesInput, Prisma.sourcesUpdateWithoutWork_sourcesInput>, Prisma.sourcesUncheckedUpdateWithoutWork_sourcesInput>
 }
 
 export type sourcesCreateNestedManyWithoutUsersInput = {
@@ -456,18 +456,54 @@ export type sourcesUncheckedUpdateManyWithoutUsersNestedInput = {
   deleteMany?: Prisma.sourcesScalarWhereInput | Prisma.sourcesScalarWhereInput[]
 }
 
-export type sourcesCreateNestedOneWithoutWork_sourcesInput = {
-  create?: Prisma.XOR<Prisma.sourcesCreateWithoutWork_sourcesInput, Prisma.sourcesUncheckedCreateWithoutWork_sourcesInput>
-  connectOrCreate?: Prisma.sourcesCreateOrConnectWithoutWork_sourcesInput
-  connect?: Prisma.sourcesWhereUniqueInput
+export type sourcesCreateWithoutWork_sourcesInput = {
+  name: string
+  source_type?: $Enums.source_type
+  cover_url?: string | null
+  created_at?: Date | string
+  users?: Prisma.UserCreateNestedOneWithoutSourcesInput
 }
 
-export type sourcesUpdateOneRequiredWithoutWork_sourcesNestedInput = {
-  create?: Prisma.XOR<Prisma.sourcesCreateWithoutWork_sourcesInput, Prisma.sourcesUncheckedCreateWithoutWork_sourcesInput>
-  connectOrCreate?: Prisma.sourcesCreateOrConnectWithoutWork_sourcesInput
-  upsert?: Prisma.sourcesUpsertWithoutWork_sourcesInput
-  connect?: Prisma.sourcesWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.sourcesUpdateToOneWithWhereWithoutWork_sourcesInput, Prisma.sourcesUpdateWithoutWork_sourcesInput>, Prisma.sourcesUncheckedUpdateWithoutWork_sourcesInput>
+export type sourcesUncheckedCreateWithoutWork_sourcesInput = {
+  id?: number
+  name: string
+  source_type?: $Enums.source_type
+  cover_url?: string | null
+  created_at?: Date | string
+  created_by?: string | null
+}
+
+export type sourcesCreateOrConnectWithoutWork_sourcesInput = {
+  where: Prisma.sourcesWhereUniqueInput
+  create: Prisma.XOR<Prisma.sourcesCreateWithoutWork_sourcesInput, Prisma.sourcesUncheckedCreateWithoutWork_sourcesInput>
+}
+
+export type sourcesUpsertWithoutWork_sourcesInput = {
+  update: Prisma.XOR<Prisma.sourcesUpdateWithoutWork_sourcesInput, Prisma.sourcesUncheckedUpdateWithoutWork_sourcesInput>
+  create: Prisma.XOR<Prisma.sourcesCreateWithoutWork_sourcesInput, Prisma.sourcesUncheckedCreateWithoutWork_sourcesInput>
+  where?: Prisma.sourcesWhereInput
+}
+
+export type sourcesUpdateToOneWithWhereWithoutWork_sourcesInput = {
+  where?: Prisma.sourcesWhereInput
+  data: Prisma.XOR<Prisma.sourcesUpdateWithoutWork_sourcesInput, Prisma.sourcesUncheckedUpdateWithoutWork_sourcesInput>
+}
+
+export type sourcesUpdateWithoutWork_sourcesInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  source_type?: Prisma.Enumsource_typeFieldUpdateOperationsInput | $Enums.source_type
+  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUpdateOneWithoutSourcesNestedInput
+}
+
+export type sourcesUncheckedUpdateWithoutWork_sourcesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  source_type?: Prisma.Enumsource_typeFieldUpdateOperationsInput | $Enums.source_type
+  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type sourcesCreateWithoutUsersInput = {
@@ -521,58 +557,8 @@ export type sourcesScalarWhereInput = {
   name?: Prisma.StringFilter<"sources"> | string
   source_type?: Prisma.Enumsource_typeFilter<"sources"> | $Enums.source_type
   cover_url?: Prisma.StringNullableFilter<"sources"> | string | null
-  created_by?: Prisma.IntNullableFilter<"sources"> | number | null
   created_at?: Prisma.DateTimeFilter<"sources"> | Date | string
-}
-
-export type sourcesCreateWithoutWork_sourcesInput = {
-  name: string
-  source_type?: $Enums.source_type
-  cover_url?: string | null
-  created_at?: Date | string
-  users?: Prisma.usersCreateNestedOneWithoutSourcesInput
-}
-
-export type sourcesUncheckedCreateWithoutWork_sourcesInput = {
-  id?: number
-  name: string
-  source_type?: $Enums.source_type
-  cover_url?: string | null
-  created_by?: number | null
-  created_at?: Date | string
-}
-
-export type sourcesCreateOrConnectWithoutWork_sourcesInput = {
-  where: Prisma.sourcesWhereUniqueInput
-  create: Prisma.XOR<Prisma.sourcesCreateWithoutWork_sourcesInput, Prisma.sourcesUncheckedCreateWithoutWork_sourcesInput>
-}
-
-export type sourcesUpsertWithoutWork_sourcesInput = {
-  update: Prisma.XOR<Prisma.sourcesUpdateWithoutWork_sourcesInput, Prisma.sourcesUncheckedUpdateWithoutWork_sourcesInput>
-  create: Prisma.XOR<Prisma.sourcesCreateWithoutWork_sourcesInput, Prisma.sourcesUncheckedCreateWithoutWork_sourcesInput>
-  where?: Prisma.sourcesWhereInput
-}
-
-export type sourcesUpdateToOneWithWhereWithoutWork_sourcesInput = {
-  where?: Prisma.sourcesWhereInput
-  data: Prisma.XOR<Prisma.sourcesUpdateWithoutWork_sourcesInput, Prisma.sourcesUncheckedUpdateWithoutWork_sourcesInput>
-}
-
-export type sourcesUpdateWithoutWork_sourcesInput = {
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  source_type?: Prisma.Enumsource_typeFieldUpdateOperationsInput | $Enums.source_type
-  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  users?: Prisma.usersUpdateOneWithoutSourcesNestedInput
-}
-
-export type sourcesUncheckedUpdateWithoutWork_sourcesInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  source_type?: Prisma.Enumsource_typeFieldUpdateOperationsInput | $Enums.source_type
-  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  created_by?: Prisma.StringNullableFilter<"sources"> | string | null
 }
 
 export type sourcesCreateManyUsersInput = {
@@ -644,8 +630,8 @@ export type sourcesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   source_type?: boolean
   cover_url?: boolean
-  created_by?: boolean
   created_at?: boolean
+  created_by?: boolean
   users?: boolean | Prisma.sources$usersArgs<ExtArgs>
   work_sources?: boolean | Prisma.sources$work_sourcesArgs<ExtArgs>
   _count?: boolean | Prisma.SourcesCountOutputTypeDefaultArgs<ExtArgs>
@@ -656,8 +642,8 @@ export type sourcesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   source_type?: boolean
   cover_url?: boolean
-  created_by?: boolean
   created_at?: boolean
+  created_by?: boolean
   users?: boolean | Prisma.sources$usersArgs<ExtArgs>
 }, ExtArgs["result"]["sources"]>
 
@@ -666,8 +652,8 @@ export type sourcesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   source_type?: boolean
   cover_url?: boolean
-  created_by?: boolean
   created_at?: boolean
+  created_by?: boolean
   users?: boolean | Prisma.sources$usersArgs<ExtArgs>
 }, ExtArgs["result"]["sources"]>
 
@@ -676,11 +662,11 @@ export type sourcesSelectScalar = {
   name?: boolean
   source_type?: boolean
   cover_url?: boolean
-  created_by?: boolean
   created_at?: boolean
+  created_by?: boolean
 }
 
-export type sourcesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "source_type" | "cover_url" | "created_by" | "created_at", ExtArgs["result"]["sources"]>
+export type sourcesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "source_type" | "cover_url" | "created_at" | "created_by", ExtArgs["result"]["sources"]>
 export type sourcesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.sources$usersArgs<ExtArgs>
   work_sources?: boolean | Prisma.sources$work_sourcesArgs<ExtArgs>
@@ -696,7 +682,7 @@ export type sourcesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $sourcesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "sources"
   objects: {
-    users: Prisma.$usersPayload<ExtArgs> | null
+    users: Prisma.$UserPayload<ExtArgs> | null
     work_sources: Prisma.$work_sourcesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -704,8 +690,8 @@ export type $sourcesPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     name: string
     source_type: $Enums.source_type
     cover_url: string | null
-    created_by: number | null
     created_at: Date
+    created_by: string | null
   }, ExtArgs["result"]["sources"]>
   composites: {}
 }
@@ -1100,7 +1086,7 @@ readonly fields: sourcesFieldRefs;
  */
 export interface Prisma__sourcesClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  users<T extends Prisma.sources$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.sources$usersArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  users<T extends Prisma.sources$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.sources$usersArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   work_sources<T extends Prisma.sources$work_sourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.sources$work_sourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$work_sourcesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1135,8 +1121,8 @@ export interface sourcesFieldRefs {
   readonly name: Prisma.FieldRef<"sources", 'String'>
   readonly source_type: Prisma.FieldRef<"sources", 'source_type'>
   readonly cover_url: Prisma.FieldRef<"sources", 'String'>
-  readonly created_by: Prisma.FieldRef<"sources", 'Int'>
   readonly created_at: Prisma.FieldRef<"sources", 'DateTime'>
+  readonly created_by: Prisma.FieldRef<"sources", 'String'>
 }
     
 
@@ -1542,18 +1528,18 @@ export type sourcesDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
  */
 export type sources$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the users
+   * Select specific fields to fetch from the User
    */
-  select?: Prisma.usersSelect<ExtArgs> | null
+  select?: Prisma.UserSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the users
+   * Omit specific fields from the User
    */
-  omit?: Prisma.usersOmit<ExtArgs> | null
+  omit?: Prisma.UserOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.usersInclude<ExtArgs> | null
-  where?: Prisma.usersWhereInput
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

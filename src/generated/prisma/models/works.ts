@@ -31,7 +31,6 @@ export type WorksAvgAggregateOutputType = {
   author: number | null
   original_language_id: number | null
   word_count: number | null
-  created_by: number | null
 }
 
 export type WorksSumAggregateOutputType = {
@@ -39,7 +38,6 @@ export type WorksSumAggregateOutputType = {
   author: number | null
   original_language_id: number | null
   word_count: number | null
-  created_by: number | null
 }
 
 export type WorksMinAggregateOutputType = {
@@ -50,9 +48,9 @@ export type WorksMinAggregateOutputType = {
   original_language_id: number | null
   synopsis: string | null
   word_count: number | null
-  created_by: number | null
   created_at: Date | null
   cover_url: string | null
+  created_by: string | null
 }
 
 export type WorksMaxAggregateOutputType = {
@@ -63,9 +61,9 @@ export type WorksMaxAggregateOutputType = {
   original_language_id: number | null
   synopsis: string | null
   word_count: number | null
-  created_by: number | null
   created_at: Date | null
   cover_url: string | null
+  created_by: string | null
 }
 
 export type WorksCountAggregateOutputType = {
@@ -76,9 +74,9 @@ export type WorksCountAggregateOutputType = {
   original_language_id: number
   synopsis: number
   word_count: number
-  created_by: number
   created_at: number
   cover_url: number
+  created_by: number
   _all: number
 }
 
@@ -88,7 +86,6 @@ export type WorksAvgAggregateInputType = {
   author?: true
   original_language_id?: true
   word_count?: true
-  created_by?: true
 }
 
 export type WorksSumAggregateInputType = {
@@ -96,7 +93,6 @@ export type WorksSumAggregateInputType = {
   author?: true
   original_language_id?: true
   word_count?: true
-  created_by?: true
 }
 
 export type WorksMinAggregateInputType = {
@@ -107,9 +103,9 @@ export type WorksMinAggregateInputType = {
   original_language_id?: true
   synopsis?: true
   word_count?: true
-  created_by?: true
   created_at?: true
   cover_url?: true
+  created_by?: true
 }
 
 export type WorksMaxAggregateInputType = {
@@ -120,9 +116,9 @@ export type WorksMaxAggregateInputType = {
   original_language_id?: true
   synopsis?: true
   word_count?: true
-  created_by?: true
   created_at?: true
   cover_url?: true
+  created_by?: true
 }
 
 export type WorksCountAggregateInputType = {
@@ -133,9 +129,9 @@ export type WorksCountAggregateInputType = {
   original_language_id?: true
   synopsis?: true
   word_count?: true
-  created_by?: true
   created_at?: true
   cover_url?: true
+  created_by?: true
   _all?: true
 }
 
@@ -233,9 +229,9 @@ export type WorksGroupByOutputType = {
   original_language_id: number | null
   synopsis: string | null
   word_count: number | null
-  created_by: number | null
   created_at: Date
   cover_url: string | null
+  created_by: string | null
   _count: WorksCountAggregateOutputType | null
   _avg: WorksAvgAggregateOutputType | null
   _sum: WorksSumAggregateOutputType | null
@@ -269,14 +265,14 @@ export type worksWhereInput = {
   original_language_id?: Prisma.IntNullableFilter<"works"> | number | null
   synopsis?: Prisma.StringNullableFilter<"works"> | string | null
   word_count?: Prisma.IntNullableFilter<"works"> | number | null
-  created_by?: Prisma.IntNullableFilter<"works"> | number | null
   created_at?: Prisma.DateTimeFilter<"works"> | Date | string
   cover_url?: Prisma.StringNullableFilter<"works"> | string | null
+  created_by?: Prisma.StringNullableFilter<"works"> | string | null
   user_work_logs?: Prisma.User_work_logsListRelationFilter
   work_genres?: Prisma.Work_genresListRelationFilter
   work_sources?: Prisma.Work_sourcesListRelationFilter
   authors?: Prisma.XOR<Prisma.AuthorsScalarRelationFilter, Prisma.authorsWhereInput>
-  users?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  users?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   languages?: Prisma.XOR<Prisma.LanguagesNullableScalarRelationFilter, Prisma.languagesWhereInput> | null
 }
 
@@ -288,14 +284,14 @@ export type worksOrderByWithRelationInput = {
   original_language_id?: Prisma.SortOrderInput | Prisma.SortOrder
   synopsis?: Prisma.SortOrderInput | Prisma.SortOrder
   word_count?: Prisma.SortOrderInput | Prisma.SortOrder
-  created_by?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   cover_url?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_by?: Prisma.SortOrderInput | Prisma.SortOrder
   user_work_logs?: Prisma.user_work_logsOrderByRelationAggregateInput
   work_genres?: Prisma.work_genresOrderByRelationAggregateInput
   work_sources?: Prisma.work_sourcesOrderByRelationAggregateInput
   authors?: Prisma.authorsOrderByWithRelationInput
-  users?: Prisma.usersOrderByWithRelationInput
+  users?: Prisma.UserOrderByWithRelationInput
   languages?: Prisma.languagesOrderByWithRelationInput
 }
 
@@ -310,14 +306,14 @@ export type worksWhereUniqueInput = Prisma.AtLeast<{
   original_language_id?: Prisma.IntNullableFilter<"works"> | number | null
   synopsis?: Prisma.StringNullableFilter<"works"> | string | null
   word_count?: Prisma.IntNullableFilter<"works"> | number | null
-  created_by?: Prisma.IntNullableFilter<"works"> | number | null
   created_at?: Prisma.DateTimeFilter<"works"> | Date | string
   cover_url?: Prisma.StringNullableFilter<"works"> | string | null
+  created_by?: Prisma.StringNullableFilter<"works"> | string | null
   user_work_logs?: Prisma.User_work_logsListRelationFilter
   work_genres?: Prisma.Work_genresListRelationFilter
   work_sources?: Prisma.Work_sourcesListRelationFilter
   authors?: Prisma.XOR<Prisma.AuthorsScalarRelationFilter, Prisma.authorsWhereInput>
-  users?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  users?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   languages?: Prisma.XOR<Prisma.LanguagesNullableScalarRelationFilter, Prisma.languagesWhereInput> | null
 }, "id">
 
@@ -329,9 +325,9 @@ export type worksOrderByWithAggregationInput = {
   original_language_id?: Prisma.SortOrderInput | Prisma.SortOrder
   synopsis?: Prisma.SortOrderInput | Prisma.SortOrder
   word_count?: Prisma.SortOrderInput | Prisma.SortOrder
-  created_by?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   cover_url?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_by?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.worksCountOrderByAggregateInput
   _avg?: Prisma.worksAvgOrderByAggregateInput
   _max?: Prisma.worksMaxOrderByAggregateInput
@@ -350,9 +346,9 @@ export type worksScalarWhereWithAggregatesInput = {
   original_language_id?: Prisma.IntNullableWithAggregatesFilter<"works"> | number | null
   synopsis?: Prisma.StringNullableWithAggregatesFilter<"works"> | string | null
   word_count?: Prisma.IntNullableWithAggregatesFilter<"works"> | number | null
-  created_by?: Prisma.IntNullableWithAggregatesFilter<"works"> | number | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"works"> | Date | string
   cover_url?: Prisma.StringNullableWithAggregatesFilter<"works"> | string | null
+  created_by?: Prisma.StringNullableWithAggregatesFilter<"works"> | string | null
 }
 
 export type worksCreateInput = {
@@ -366,7 +362,7 @@ export type worksCreateInput = {
   work_genres?: Prisma.work_genresCreateNestedManyWithoutWorksInput
   work_sources?: Prisma.work_sourcesCreateNestedManyWithoutWorksInput
   authors: Prisma.authorsCreateNestedOneWithoutWorksInput
-  users?: Prisma.usersCreateNestedOneWithoutWorksInput
+  users?: Prisma.UserCreateNestedOneWithoutWorksInput
   languages?: Prisma.languagesCreateNestedOneWithoutWorksInput
 }
 
@@ -378,9 +374,9 @@ export type worksUncheckedCreateInput = {
   original_language_id?: number | null
   synopsis?: string | null
   word_count?: number | null
-  created_by?: number | null
   created_at?: Date | string
   cover_url?: string | null
+  created_by?: string | null
   user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutWorksInput
   work_genres?: Prisma.work_genresUncheckedCreateNestedManyWithoutWorksInput
   work_sources?: Prisma.work_sourcesUncheckedCreateNestedManyWithoutWorksInput
@@ -397,7 +393,7 @@ export type worksUpdateInput = {
   work_genres?: Prisma.work_genresUpdateManyWithoutWorksNestedInput
   work_sources?: Prisma.work_sourcesUpdateManyWithoutWorksNestedInput
   authors?: Prisma.authorsUpdateOneRequiredWithoutWorksNestedInput
-  users?: Prisma.usersUpdateOneWithoutWorksNestedInput
+  users?: Prisma.UserUpdateOneWithoutWorksNestedInput
   languages?: Prisma.languagesUpdateOneWithoutWorksNestedInput
 }
 
@@ -409,9 +405,9 @@ export type worksUncheckedUpdateInput = {
   original_language_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutWorksNestedInput
   work_genres?: Prisma.work_genresUncheckedUpdateManyWithoutWorksNestedInput
   work_sources?: Prisma.work_sourcesUncheckedUpdateManyWithoutWorksNestedInput
@@ -425,9 +421,9 @@ export type worksCreateManyInput = {
   original_language_id?: number | null
   synopsis?: string | null
   word_count?: number | null
-  created_by?: number | null
   created_at?: Date | string
   cover_url?: string | null
+  created_by?: string | null
 }
 
 export type worksUpdateManyMutationInput = {
@@ -447,9 +443,9 @@ export type worksUncheckedUpdateManyInput = {
   original_language_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WorksListRelationFilter = {
@@ -475,9 +471,9 @@ export type worksCountOrderByAggregateInput = {
   original_language_id?: Prisma.SortOrder
   synopsis?: Prisma.SortOrder
   word_count?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   cover_url?: Prisma.SortOrder
+  created_by?: Prisma.SortOrder
 }
 
 export type worksAvgOrderByAggregateInput = {
@@ -485,7 +481,6 @@ export type worksAvgOrderByAggregateInput = {
   author?: Prisma.SortOrder
   original_language_id?: Prisma.SortOrder
   word_count?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
 }
 
 export type worksMaxOrderByAggregateInput = {
@@ -496,9 +491,9 @@ export type worksMaxOrderByAggregateInput = {
   original_language_id?: Prisma.SortOrder
   synopsis?: Prisma.SortOrder
   word_count?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   cover_url?: Prisma.SortOrder
+  created_by?: Prisma.SortOrder
 }
 
 export type worksMinOrderByAggregateInput = {
@@ -509,9 +504,9 @@ export type worksMinOrderByAggregateInput = {
   original_language_id?: Prisma.SortOrder
   synopsis?: Prisma.SortOrder
   word_count?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   cover_url?: Prisma.SortOrder
+  created_by?: Prisma.SortOrder
 }
 
 export type worksSumOrderByAggregateInput = {
@@ -519,7 +514,6 @@ export type worksSumOrderByAggregateInput = {
   author?: Prisma.SortOrder
   original_language_id?: Prisma.SortOrder
   word_count?: Prisma.SortOrder
-  created_by?: Prisma.SortOrder
 }
 
 export type worksCreateNestedManyWithoutAuthorsInput = {
@@ -620,6 +614,46 @@ export type worksUpdateOneRequiredWithoutUser_work_logsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.worksUpdateToOneWithWhereWithoutUser_work_logsInput, Prisma.worksUpdateWithoutUser_work_logsInput>, Prisma.worksUncheckedUpdateWithoutUser_work_logsInput>
 }
 
+export type worksCreateNestedOneWithoutWork_genresInput = {
+  create?: Prisma.XOR<Prisma.worksCreateWithoutWork_genresInput, Prisma.worksUncheckedCreateWithoutWork_genresInput>
+  connectOrCreate?: Prisma.worksCreateOrConnectWithoutWork_genresInput
+  connect?: Prisma.worksWhereUniqueInput
+}
+
+export type worksUpdateOneRequiredWithoutWork_genresNestedInput = {
+  create?: Prisma.XOR<Prisma.worksCreateWithoutWork_genresInput, Prisma.worksUncheckedCreateWithoutWork_genresInput>
+  connectOrCreate?: Prisma.worksCreateOrConnectWithoutWork_genresInput
+  upsert?: Prisma.worksUpsertWithoutWork_genresInput
+  connect?: Prisma.worksWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.worksUpdateToOneWithWhereWithoutWork_genresInput, Prisma.worksUpdateWithoutWork_genresInput>, Prisma.worksUncheckedUpdateWithoutWork_genresInput>
+}
+
+export type worksCreateNestedOneWithoutWork_sourcesInput = {
+  create?: Prisma.XOR<Prisma.worksCreateWithoutWork_sourcesInput, Prisma.worksUncheckedCreateWithoutWork_sourcesInput>
+  connectOrCreate?: Prisma.worksCreateOrConnectWithoutWork_sourcesInput
+  connect?: Prisma.worksWhereUniqueInput
+}
+
+export type worksUpdateOneRequiredWithoutWork_sourcesNestedInput = {
+  create?: Prisma.XOR<Prisma.worksCreateWithoutWork_sourcesInput, Prisma.worksUncheckedCreateWithoutWork_sourcesInput>
+  connectOrCreate?: Prisma.worksCreateOrConnectWithoutWork_sourcesInput
+  upsert?: Prisma.worksUpsertWithoutWork_sourcesInput
+  connect?: Prisma.worksWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.worksUpdateToOneWithWhereWithoutWork_sourcesInput, Prisma.worksUpdateWithoutWork_sourcesInput>, Prisma.worksUncheckedUpdateWithoutWork_sourcesInput>
+}
+
+export type Enumwork_formFieldUpdateOperationsInput = {
+  set?: $Enums.work_form
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type worksCreateNestedManyWithoutUsersInput = {
   create?: Prisma.XOR<Prisma.worksCreateWithoutUsersInput, Prisma.worksUncheckedCreateWithoutUsersInput> | Prisma.worksCreateWithoutUsersInput[] | Prisma.worksUncheckedCreateWithoutUsersInput[]
   connectOrCreate?: Prisma.worksCreateOrConnectWithoutUsersInput | Prisma.worksCreateOrConnectWithoutUsersInput[]
@@ -662,38 +696,6 @@ export type worksUncheckedUpdateManyWithoutUsersNestedInput = {
   deleteMany?: Prisma.worksScalarWhereInput | Prisma.worksScalarWhereInput[]
 }
 
-export type worksCreateNestedOneWithoutWork_genresInput = {
-  create?: Prisma.XOR<Prisma.worksCreateWithoutWork_genresInput, Prisma.worksUncheckedCreateWithoutWork_genresInput>
-  connectOrCreate?: Prisma.worksCreateOrConnectWithoutWork_genresInput
-  connect?: Prisma.worksWhereUniqueInput
-}
-
-export type worksUpdateOneRequiredWithoutWork_genresNestedInput = {
-  create?: Prisma.XOR<Prisma.worksCreateWithoutWork_genresInput, Prisma.worksUncheckedCreateWithoutWork_genresInput>
-  connectOrCreate?: Prisma.worksCreateOrConnectWithoutWork_genresInput
-  upsert?: Prisma.worksUpsertWithoutWork_genresInput
-  connect?: Prisma.worksWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.worksUpdateToOneWithWhereWithoutWork_genresInput, Prisma.worksUpdateWithoutWork_genresInput>, Prisma.worksUncheckedUpdateWithoutWork_genresInput>
-}
-
-export type worksCreateNestedOneWithoutWork_sourcesInput = {
-  create?: Prisma.XOR<Prisma.worksCreateWithoutWork_sourcesInput, Prisma.worksUncheckedCreateWithoutWork_sourcesInput>
-  connectOrCreate?: Prisma.worksCreateOrConnectWithoutWork_sourcesInput
-  connect?: Prisma.worksWhereUniqueInput
-}
-
-export type worksUpdateOneRequiredWithoutWork_sourcesNestedInput = {
-  create?: Prisma.XOR<Prisma.worksCreateWithoutWork_sourcesInput, Prisma.worksUncheckedCreateWithoutWork_sourcesInput>
-  connectOrCreate?: Prisma.worksCreateOrConnectWithoutWork_sourcesInput
-  upsert?: Prisma.worksUpsertWithoutWork_sourcesInput
-  connect?: Prisma.worksWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.worksUpdateToOneWithWhereWithoutWork_sourcesInput, Prisma.worksUpdateWithoutWork_sourcesInput>, Prisma.worksUncheckedUpdateWithoutWork_sourcesInput>
-}
-
-export type Enumwork_formFieldUpdateOperationsInput = {
-  set?: $Enums.work_form
-}
-
 export type worksCreateWithoutAuthorsInput = {
   title: string
   form: $Enums.work_form
@@ -704,7 +706,7 @@ export type worksCreateWithoutAuthorsInput = {
   user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutWorksInput
   work_genres?: Prisma.work_genresCreateNestedManyWithoutWorksInput
   work_sources?: Prisma.work_sourcesCreateNestedManyWithoutWorksInput
-  users?: Prisma.usersCreateNestedOneWithoutWorksInput
+  users?: Prisma.UserCreateNestedOneWithoutWorksInput
   languages?: Prisma.languagesCreateNestedOneWithoutWorksInput
 }
 
@@ -715,9 +717,9 @@ export type worksUncheckedCreateWithoutAuthorsInput = {
   original_language_id?: number | null
   synopsis?: string | null
   word_count?: number | null
-  created_by?: number | null
   created_at?: Date | string
   cover_url?: string | null
+  created_by?: string | null
   user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutWorksInput
   work_genres?: Prisma.work_genresUncheckedCreateNestedManyWithoutWorksInput
   work_sources?: Prisma.work_sourcesUncheckedCreateNestedManyWithoutWorksInput
@@ -760,9 +762,9 @@ export type worksScalarWhereInput = {
   original_language_id?: Prisma.IntNullableFilter<"works"> | number | null
   synopsis?: Prisma.StringNullableFilter<"works"> | string | null
   word_count?: Prisma.IntNullableFilter<"works"> | number | null
-  created_by?: Prisma.IntNullableFilter<"works"> | number | null
   created_at?: Prisma.DateTimeFilter<"works"> | Date | string
   cover_url?: Prisma.StringNullableFilter<"works"> | string | null
+  created_by?: Prisma.StringNullableFilter<"works"> | string | null
 }
 
 export type worksCreateWithoutLanguagesInput = {
@@ -776,7 +778,7 @@ export type worksCreateWithoutLanguagesInput = {
   work_genres?: Prisma.work_genresCreateNestedManyWithoutWorksInput
   work_sources?: Prisma.work_sourcesCreateNestedManyWithoutWorksInput
   authors: Prisma.authorsCreateNestedOneWithoutWorksInput
-  users?: Prisma.usersCreateNestedOneWithoutWorksInput
+  users?: Prisma.UserCreateNestedOneWithoutWorksInput
 }
 
 export type worksUncheckedCreateWithoutLanguagesInput = {
@@ -786,9 +788,9 @@ export type worksUncheckedCreateWithoutLanguagesInput = {
   author: number
   synopsis?: string | null
   word_count?: number | null
-  created_by?: number | null
   created_at?: Date | string
   cover_url?: string | null
+  created_by?: string | null
   user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutWorksInput
   work_genres?: Prisma.work_genresUncheckedCreateNestedManyWithoutWorksInput
   work_sources?: Prisma.work_sourcesUncheckedCreateNestedManyWithoutWorksInput
@@ -830,7 +832,7 @@ export type worksCreateWithoutUser_work_logsInput = {
   work_genres?: Prisma.work_genresCreateNestedManyWithoutWorksInput
   work_sources?: Prisma.work_sourcesCreateNestedManyWithoutWorksInput
   authors: Prisma.authorsCreateNestedOneWithoutWorksInput
-  users?: Prisma.usersCreateNestedOneWithoutWorksInput
+  users?: Prisma.UserCreateNestedOneWithoutWorksInput
   languages?: Prisma.languagesCreateNestedOneWithoutWorksInput
 }
 
@@ -842,9 +844,9 @@ export type worksUncheckedCreateWithoutUser_work_logsInput = {
   original_language_id?: number | null
   synopsis?: string | null
   word_count?: number | null
-  created_by?: number | null
   created_at?: Date | string
   cover_url?: string | null
+  created_by?: string | null
   work_genres?: Prisma.work_genresUncheckedCreateNestedManyWithoutWorksInput
   work_sources?: Prisma.work_sourcesUncheckedCreateNestedManyWithoutWorksInput
 }
@@ -875,7 +877,7 @@ export type worksUpdateWithoutUser_work_logsInput = {
   work_genres?: Prisma.work_genresUpdateManyWithoutWorksNestedInput
   work_sources?: Prisma.work_sourcesUpdateManyWithoutWorksNestedInput
   authors?: Prisma.authorsUpdateOneRequiredWithoutWorksNestedInput
-  users?: Prisma.usersUpdateOneWithoutWorksNestedInput
+  users?: Prisma.UserUpdateOneWithoutWorksNestedInput
   languages?: Prisma.languagesUpdateOneWithoutWorksNestedInput
 }
 
@@ -887,11 +889,159 @@ export type worksUncheckedUpdateWithoutUser_work_logsInput = {
   original_language_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   work_genres?: Prisma.work_genresUncheckedUpdateManyWithoutWorksNestedInput
   work_sources?: Prisma.work_sourcesUncheckedUpdateManyWithoutWorksNestedInput
+}
+
+export type worksCreateWithoutWork_genresInput = {
+  title: string
+  form: $Enums.work_form
+  synopsis?: string | null
+  word_count?: number | null
+  created_at?: Date | string
+  cover_url?: string | null
+  user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutWorksInput
+  work_sources?: Prisma.work_sourcesCreateNestedManyWithoutWorksInput
+  authors: Prisma.authorsCreateNestedOneWithoutWorksInput
+  users?: Prisma.UserCreateNestedOneWithoutWorksInput
+  languages?: Prisma.languagesCreateNestedOneWithoutWorksInput
+}
+
+export type worksUncheckedCreateWithoutWork_genresInput = {
+  id?: number
+  title: string
+  form: $Enums.work_form
+  author: number
+  original_language_id?: number | null
+  synopsis?: string | null
+  word_count?: number | null
+  created_at?: Date | string
+  cover_url?: string | null
+  created_by?: string | null
+  user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutWorksInput
+  work_sources?: Prisma.work_sourcesUncheckedCreateNestedManyWithoutWorksInput
+}
+
+export type worksCreateOrConnectWithoutWork_genresInput = {
+  where: Prisma.worksWhereUniqueInput
+  create: Prisma.XOR<Prisma.worksCreateWithoutWork_genresInput, Prisma.worksUncheckedCreateWithoutWork_genresInput>
+}
+
+export type worksUpsertWithoutWork_genresInput = {
+  update: Prisma.XOR<Prisma.worksUpdateWithoutWork_genresInput, Prisma.worksUncheckedUpdateWithoutWork_genresInput>
+  create: Prisma.XOR<Prisma.worksCreateWithoutWork_genresInput, Prisma.worksUncheckedCreateWithoutWork_genresInput>
+  where?: Prisma.worksWhereInput
+}
+
+export type worksUpdateToOneWithWhereWithoutWork_genresInput = {
+  where?: Prisma.worksWhereInput
+  data: Prisma.XOR<Prisma.worksUpdateWithoutWork_genresInput, Prisma.worksUncheckedUpdateWithoutWork_genresInput>
+}
+
+export type worksUpdateWithoutWork_genresInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  form?: Prisma.Enumwork_formFieldUpdateOperationsInput | $Enums.work_form
+  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_work_logs?: Prisma.user_work_logsUpdateManyWithoutWorksNestedInput
+  work_sources?: Prisma.work_sourcesUpdateManyWithoutWorksNestedInput
+  authors?: Prisma.authorsUpdateOneRequiredWithoutWorksNestedInput
+  users?: Prisma.UserUpdateOneWithoutWorksNestedInput
+  languages?: Prisma.languagesUpdateOneWithoutWorksNestedInput
+}
+
+export type worksUncheckedUpdateWithoutWork_genresInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  form?: Prisma.Enumwork_formFieldUpdateOperationsInput | $Enums.work_form
+  author?: Prisma.IntFieldUpdateOperationsInput | number
+  original_language_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutWorksNestedInput
+  work_sources?: Prisma.work_sourcesUncheckedUpdateManyWithoutWorksNestedInput
+}
+
+export type worksCreateWithoutWork_sourcesInput = {
+  title: string
+  form: $Enums.work_form
+  synopsis?: string | null
+  word_count?: number | null
+  created_at?: Date | string
+  cover_url?: string | null
+  user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutWorksInput
+  work_genres?: Prisma.work_genresCreateNestedManyWithoutWorksInput
+  authors: Prisma.authorsCreateNestedOneWithoutWorksInput
+  users?: Prisma.UserCreateNestedOneWithoutWorksInput
+  languages?: Prisma.languagesCreateNestedOneWithoutWorksInput
+}
+
+export type worksUncheckedCreateWithoutWork_sourcesInput = {
+  id?: number
+  title: string
+  form: $Enums.work_form
+  author: number
+  original_language_id?: number | null
+  synopsis?: string | null
+  word_count?: number | null
+  created_at?: Date | string
+  cover_url?: string | null
+  created_by?: string | null
+  user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutWorksInput
+  work_genres?: Prisma.work_genresUncheckedCreateNestedManyWithoutWorksInput
+}
+
+export type worksCreateOrConnectWithoutWork_sourcesInput = {
+  where: Prisma.worksWhereUniqueInput
+  create: Prisma.XOR<Prisma.worksCreateWithoutWork_sourcesInput, Prisma.worksUncheckedCreateWithoutWork_sourcesInput>
+}
+
+export type worksUpsertWithoutWork_sourcesInput = {
+  update: Prisma.XOR<Prisma.worksUpdateWithoutWork_sourcesInput, Prisma.worksUncheckedUpdateWithoutWork_sourcesInput>
+  create: Prisma.XOR<Prisma.worksCreateWithoutWork_sourcesInput, Prisma.worksUncheckedCreateWithoutWork_sourcesInput>
+  where?: Prisma.worksWhereInput
+}
+
+export type worksUpdateToOneWithWhereWithoutWork_sourcesInput = {
+  where?: Prisma.worksWhereInput
+  data: Prisma.XOR<Prisma.worksUpdateWithoutWork_sourcesInput, Prisma.worksUncheckedUpdateWithoutWork_sourcesInput>
+}
+
+export type worksUpdateWithoutWork_sourcesInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  form?: Prisma.Enumwork_formFieldUpdateOperationsInput | $Enums.work_form
+  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_work_logs?: Prisma.user_work_logsUpdateManyWithoutWorksNestedInput
+  work_genres?: Prisma.work_genresUpdateManyWithoutWorksNestedInput
+  authors?: Prisma.authorsUpdateOneRequiredWithoutWorksNestedInput
+  users?: Prisma.UserUpdateOneWithoutWorksNestedInput
+  languages?: Prisma.languagesUpdateOneWithoutWorksNestedInput
+}
+
+export type worksUncheckedUpdateWithoutWork_sourcesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  form?: Prisma.Enumwork_formFieldUpdateOperationsInput | $Enums.work_form
+  author?: Prisma.IntFieldUpdateOperationsInput | number
+  original_language_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutWorksNestedInput
+  work_genres?: Prisma.work_genresUncheckedUpdateManyWithoutWorksNestedInput
 }
 
 export type worksCreateWithoutUsersInput = {
@@ -949,154 +1099,6 @@ export type worksUpdateManyWithWhereWithoutUsersInput = {
   data: Prisma.XOR<Prisma.worksUpdateManyMutationInput, Prisma.worksUncheckedUpdateManyWithoutUsersInput>
 }
 
-export type worksCreateWithoutWork_genresInput = {
-  title: string
-  form: $Enums.work_form
-  synopsis?: string | null
-  word_count?: number | null
-  created_at?: Date | string
-  cover_url?: string | null
-  user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutWorksInput
-  work_sources?: Prisma.work_sourcesCreateNestedManyWithoutWorksInput
-  authors: Prisma.authorsCreateNestedOneWithoutWorksInput
-  users?: Prisma.usersCreateNestedOneWithoutWorksInput
-  languages?: Prisma.languagesCreateNestedOneWithoutWorksInput
-}
-
-export type worksUncheckedCreateWithoutWork_genresInput = {
-  id?: number
-  title: string
-  form: $Enums.work_form
-  author: number
-  original_language_id?: number | null
-  synopsis?: string | null
-  word_count?: number | null
-  created_by?: number | null
-  created_at?: Date | string
-  cover_url?: string | null
-  user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutWorksInput
-  work_sources?: Prisma.work_sourcesUncheckedCreateNestedManyWithoutWorksInput
-}
-
-export type worksCreateOrConnectWithoutWork_genresInput = {
-  where: Prisma.worksWhereUniqueInput
-  create: Prisma.XOR<Prisma.worksCreateWithoutWork_genresInput, Prisma.worksUncheckedCreateWithoutWork_genresInput>
-}
-
-export type worksUpsertWithoutWork_genresInput = {
-  update: Prisma.XOR<Prisma.worksUpdateWithoutWork_genresInput, Prisma.worksUncheckedUpdateWithoutWork_genresInput>
-  create: Prisma.XOR<Prisma.worksCreateWithoutWork_genresInput, Prisma.worksUncheckedCreateWithoutWork_genresInput>
-  where?: Prisma.worksWhereInput
-}
-
-export type worksUpdateToOneWithWhereWithoutWork_genresInput = {
-  where?: Prisma.worksWhereInput
-  data: Prisma.XOR<Prisma.worksUpdateWithoutWork_genresInput, Prisma.worksUncheckedUpdateWithoutWork_genresInput>
-}
-
-export type worksUpdateWithoutWork_genresInput = {
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  form?: Prisma.Enumwork_formFieldUpdateOperationsInput | $Enums.work_form
-  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user_work_logs?: Prisma.user_work_logsUpdateManyWithoutWorksNestedInput
-  work_sources?: Prisma.work_sourcesUpdateManyWithoutWorksNestedInput
-  authors?: Prisma.authorsUpdateOneRequiredWithoutWorksNestedInput
-  users?: Prisma.usersUpdateOneWithoutWorksNestedInput
-  languages?: Prisma.languagesUpdateOneWithoutWorksNestedInput
-}
-
-export type worksUncheckedUpdateWithoutWork_genresInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  form?: Prisma.Enumwork_formFieldUpdateOperationsInput | $Enums.work_form
-  author?: Prisma.IntFieldUpdateOperationsInput | number
-  original_language_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutWorksNestedInput
-  work_sources?: Prisma.work_sourcesUncheckedUpdateManyWithoutWorksNestedInput
-}
-
-export type worksCreateWithoutWork_sourcesInput = {
-  title: string
-  form: $Enums.work_form
-  synopsis?: string | null
-  word_count?: number | null
-  created_at?: Date | string
-  cover_url?: string | null
-  user_work_logs?: Prisma.user_work_logsCreateNestedManyWithoutWorksInput
-  work_genres?: Prisma.work_genresCreateNestedManyWithoutWorksInput
-  authors: Prisma.authorsCreateNestedOneWithoutWorksInput
-  users?: Prisma.usersCreateNestedOneWithoutWorksInput
-  languages?: Prisma.languagesCreateNestedOneWithoutWorksInput
-}
-
-export type worksUncheckedCreateWithoutWork_sourcesInput = {
-  id?: number
-  title: string
-  form: $Enums.work_form
-  author: number
-  original_language_id?: number | null
-  synopsis?: string | null
-  word_count?: number | null
-  created_by?: number | null
-  created_at?: Date | string
-  cover_url?: string | null
-  user_work_logs?: Prisma.user_work_logsUncheckedCreateNestedManyWithoutWorksInput
-  work_genres?: Prisma.work_genresUncheckedCreateNestedManyWithoutWorksInput
-}
-
-export type worksCreateOrConnectWithoutWork_sourcesInput = {
-  where: Prisma.worksWhereUniqueInput
-  create: Prisma.XOR<Prisma.worksCreateWithoutWork_sourcesInput, Prisma.worksUncheckedCreateWithoutWork_sourcesInput>
-}
-
-export type worksUpsertWithoutWork_sourcesInput = {
-  update: Prisma.XOR<Prisma.worksUpdateWithoutWork_sourcesInput, Prisma.worksUncheckedUpdateWithoutWork_sourcesInput>
-  create: Prisma.XOR<Prisma.worksCreateWithoutWork_sourcesInput, Prisma.worksUncheckedCreateWithoutWork_sourcesInput>
-  where?: Prisma.worksWhereInput
-}
-
-export type worksUpdateToOneWithWhereWithoutWork_sourcesInput = {
-  where?: Prisma.worksWhereInput
-  data: Prisma.XOR<Prisma.worksUpdateWithoutWork_sourcesInput, Prisma.worksUncheckedUpdateWithoutWork_sourcesInput>
-}
-
-export type worksUpdateWithoutWork_sourcesInput = {
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  form?: Prisma.Enumwork_formFieldUpdateOperationsInput | $Enums.work_form
-  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user_work_logs?: Prisma.user_work_logsUpdateManyWithoutWorksNestedInput
-  work_genres?: Prisma.work_genresUpdateManyWithoutWorksNestedInput
-  authors?: Prisma.authorsUpdateOneRequiredWithoutWorksNestedInput
-  users?: Prisma.usersUpdateOneWithoutWorksNestedInput
-  languages?: Prisma.languagesUpdateOneWithoutWorksNestedInput
-}
-
-export type worksUncheckedUpdateWithoutWork_sourcesInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  form?: Prisma.Enumwork_formFieldUpdateOperationsInput | $Enums.work_form
-  author?: Prisma.IntFieldUpdateOperationsInput | number
-  original_language_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutWorksNestedInput
-  work_genres?: Prisma.work_genresUncheckedUpdateManyWithoutWorksNestedInput
-}
-
 export type worksCreateManyAuthorsInput = {
   id?: number
   title: string
@@ -1104,9 +1106,9 @@ export type worksCreateManyAuthorsInput = {
   original_language_id?: number | null
   synopsis?: string | null
   word_count?: number | null
-  created_by?: number | null
   created_at?: Date | string
   cover_url?: string | null
+  created_by?: string | null
 }
 
 export type worksUpdateWithoutAuthorsInput = {
@@ -1119,7 +1121,7 @@ export type worksUpdateWithoutAuthorsInput = {
   user_work_logs?: Prisma.user_work_logsUpdateManyWithoutWorksNestedInput
   work_genres?: Prisma.work_genresUpdateManyWithoutWorksNestedInput
   work_sources?: Prisma.work_sourcesUpdateManyWithoutWorksNestedInput
-  users?: Prisma.usersUpdateOneWithoutWorksNestedInput
+  users?: Prisma.UserUpdateOneWithoutWorksNestedInput
   languages?: Prisma.languagesUpdateOneWithoutWorksNestedInput
 }
 
@@ -1130,9 +1132,9 @@ export type worksUncheckedUpdateWithoutAuthorsInput = {
   original_language_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutWorksNestedInput
   work_genres?: Prisma.work_genresUncheckedUpdateManyWithoutWorksNestedInput
   work_sources?: Prisma.work_sourcesUncheckedUpdateManyWithoutWorksNestedInput
@@ -1145,9 +1147,9 @@ export type worksUncheckedUpdateManyWithoutAuthorsInput = {
   original_language_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type worksCreateManyLanguagesInput = {
@@ -1157,9 +1159,9 @@ export type worksCreateManyLanguagesInput = {
   author: number
   synopsis?: string | null
   word_count?: number | null
-  created_by?: number | null
   created_at?: Date | string
   cover_url?: string | null
+  created_by?: string | null
 }
 
 export type worksUpdateWithoutLanguagesInput = {
@@ -1173,7 +1175,7 @@ export type worksUpdateWithoutLanguagesInput = {
   work_genres?: Prisma.work_genresUpdateManyWithoutWorksNestedInput
   work_sources?: Prisma.work_sourcesUpdateManyWithoutWorksNestedInput
   authors?: Prisma.authorsUpdateOneRequiredWithoutWorksNestedInput
-  users?: Prisma.usersUpdateOneWithoutWorksNestedInput
+  users?: Prisma.UserUpdateOneWithoutWorksNestedInput
 }
 
 export type worksUncheckedUpdateWithoutLanguagesInput = {
@@ -1183,9 +1185,9 @@ export type worksUncheckedUpdateWithoutLanguagesInput = {
   author?: Prisma.IntFieldUpdateOperationsInput | number
   synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user_work_logs?: Prisma.user_work_logsUncheckedUpdateManyWithoutWorksNestedInput
   work_genres?: Prisma.work_genresUncheckedUpdateManyWithoutWorksNestedInput
   work_sources?: Prisma.work_sourcesUncheckedUpdateManyWithoutWorksNestedInput
@@ -1198,9 +1200,9 @@ export type worksUncheckedUpdateManyWithoutLanguagesInput = {
   author?: Prisma.IntFieldUpdateOperationsInput | number
   synopsis?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   word_count?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  created_by?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cover_url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type worksCreateManyUsersInput = {
@@ -1313,9 +1315,9 @@ export type worksSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   original_language_id?: boolean
   synopsis?: boolean
   word_count?: boolean
-  created_by?: boolean
   created_at?: boolean
   cover_url?: boolean
+  created_by?: boolean
   user_work_logs?: boolean | Prisma.works$user_work_logsArgs<ExtArgs>
   work_genres?: boolean | Prisma.works$work_genresArgs<ExtArgs>
   work_sources?: boolean | Prisma.works$work_sourcesArgs<ExtArgs>
@@ -1333,9 +1335,9 @@ export type worksSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   original_language_id?: boolean
   synopsis?: boolean
   word_count?: boolean
-  created_by?: boolean
   created_at?: boolean
   cover_url?: boolean
+  created_by?: boolean
   authors?: boolean | Prisma.authorsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.works$usersArgs<ExtArgs>
   languages?: boolean | Prisma.works$languagesArgs<ExtArgs>
@@ -1349,9 +1351,9 @@ export type worksSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   original_language_id?: boolean
   synopsis?: boolean
   word_count?: boolean
-  created_by?: boolean
   created_at?: boolean
   cover_url?: boolean
+  created_by?: boolean
   authors?: boolean | Prisma.authorsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.works$usersArgs<ExtArgs>
   languages?: boolean | Prisma.works$languagesArgs<ExtArgs>
@@ -1365,12 +1367,12 @@ export type worksSelectScalar = {
   original_language_id?: boolean
   synopsis?: boolean
   word_count?: boolean
-  created_by?: boolean
   created_at?: boolean
   cover_url?: boolean
+  created_by?: boolean
 }
 
-export type worksOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "form" | "author" | "original_language_id" | "synopsis" | "word_count" | "created_by" | "created_at" | "cover_url", ExtArgs["result"]["works"]>
+export type worksOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "form" | "author" | "original_language_id" | "synopsis" | "word_count" | "created_at" | "cover_url" | "created_by", ExtArgs["result"]["works"]>
 export type worksInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user_work_logs?: boolean | Prisma.works$user_work_logsArgs<ExtArgs>
   work_genres?: boolean | Prisma.works$work_genresArgs<ExtArgs>
@@ -1398,7 +1400,7 @@ export type $worksPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     work_genres: Prisma.$work_genresPayload<ExtArgs>[]
     work_sources: Prisma.$work_sourcesPayload<ExtArgs>[]
     authors: Prisma.$authorsPayload<ExtArgs>
-    users: Prisma.$usersPayload<ExtArgs> | null
+    users: Prisma.$UserPayload<ExtArgs> | null
     languages: Prisma.$languagesPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1409,9 +1411,9 @@ export type $worksPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     original_language_id: number | null
     synopsis: string | null
     word_count: number | null
-    created_by: number | null
     created_at: Date
     cover_url: string | null
+    created_by: string | null
   }, ExtArgs["result"]["works"]>
   composites: {}
 }
@@ -1810,7 +1812,7 @@ export interface Prisma__worksClient<T, Null = never, ExtArgs extends runtime.Ty
   work_genres<T extends Prisma.works$work_genresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.works$work_genresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$work_genresPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   work_sources<T extends Prisma.works$work_sourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.works$work_sourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$work_sourcesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authors<T extends Prisma.authorsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.authorsDefaultArgs<ExtArgs>>): Prisma.Prisma__authorsClient<runtime.Types.Result.GetResult<Prisma.$authorsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  users<T extends Prisma.works$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.works$usersArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  users<T extends Prisma.works$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.works$usersArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   languages<T extends Prisma.works$languagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.works$languagesArgs<ExtArgs>>): Prisma.Prisma__languagesClient<runtime.Types.Result.GetResult<Prisma.$languagesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1848,9 +1850,9 @@ export interface worksFieldRefs {
   readonly original_language_id: Prisma.FieldRef<"works", 'Int'>
   readonly synopsis: Prisma.FieldRef<"works", 'String'>
   readonly word_count: Prisma.FieldRef<"works", 'Int'>
-  readonly created_by: Prisma.FieldRef<"works", 'Int'>
   readonly created_at: Prisma.FieldRef<"works", 'DateTime'>
   readonly cover_url: Prisma.FieldRef<"works", 'String'>
+  readonly created_by: Prisma.FieldRef<"works", 'String'>
 }
     
 
@@ -2328,18 +2330,18 @@ export type works$work_sourcesArgs<ExtArgs extends runtime.Types.Extensions.Inte
  */
 export type works$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the users
+   * Select specific fields to fetch from the User
    */
-  select?: Prisma.usersSelect<ExtArgs> | null
+  select?: Prisma.UserSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the users
+   * Omit specific fields from the User
    */
-  omit?: Prisma.usersOmit<ExtArgs> | null
+  omit?: Prisma.UserOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.usersInclude<ExtArgs> | null
-  where?: Prisma.usersWhereInput
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

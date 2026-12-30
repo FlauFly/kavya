@@ -58,7 +58,6 @@ export const ModelName = {
   moods: 'moods',
   sources: 'sources',
   user_work_logs: 'user_work_logs',
-  users: 'users',
   work_genres: 'work_genres',
   work_sources: 'work_sources',
   works: 'works',
@@ -132,8 +131,8 @@ export const SourcesScalarFieldEnum = {
   name: 'name',
   source_type: 'source_type',
   cover_url: 'cover_url',
-  created_by: 'created_by',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  created_by: 'created_by'
 } as const
 
 export type SourcesScalarFieldEnum = (typeof SourcesScalarFieldEnum)[keyof typeof SourcesScalarFieldEnum]
@@ -141,25 +140,15 @@ export type SourcesScalarFieldEnum = (typeof SourcesScalarFieldEnum)[keyof typeo
 
 export const User_work_logsScalarFieldEnum = {
   id: 'id',
-  user_id: 'user_id',
   work_id: 'work_id',
   status: 'status',
   read_at: 'read_at',
   created_at: 'created_at',
-  review: 'review'
+  review: 'review',
+  user_id: 'user_id'
 } as const
 
 export type User_work_logsScalarFieldEnum = (typeof User_work_logsScalarFieldEnum)[keyof typeof User_work_logsScalarFieldEnum]
-
-
-export const UsersScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  email: 'email',
-  created_at: 'created_at'
-} as const
-
-export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
 
 
 export const Work_genresScalarFieldEnum = {
@@ -186,9 +175,9 @@ export const WorksScalarFieldEnum = {
   original_language_id: 'original_language_id',
   synopsis: 'synopsis',
   word_count: 'word_count',
-  created_by: 'created_by',
   created_at: 'created_at',
-  cover_url: 'cover_url'
+  cover_url: 'cover_url',
+  created_by: 'created_by'
 } as const
 
 export type WorksScalarFieldEnum = (typeof WorksScalarFieldEnum)[keyof typeof WorksScalarFieldEnum]

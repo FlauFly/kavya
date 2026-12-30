@@ -9,6 +9,7 @@ import { Layout } from "./components/Layout";
 import { AuthorDetail } from "./pages/AuthorDetail";
 import { SourceDetail } from "./pages/SourceDetail";
 import { RequireAuth } from "./components/RequireAuth";
+import { AuthPage } from "./pages/AuthPage";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/add" element={<AddWorkPage />} />
         <Route path="/authors/:id" element={<AuthorDetail />} />
         <Route path="/sources/:id" element={<SourceDetail />} />
+        <Route path="/auth" element={<AuthPage />} />
 
         <Route element={<RequireAuth />}>
           <Route path="/add" element={<AddWorkPage />} />
